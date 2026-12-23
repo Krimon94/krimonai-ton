@@ -6,7 +6,13 @@ I am Denis, and this is my project. I wanted an AI service without an email, a c
 
 **Live on TON mainnet since 23 December 2026. It is an MVP.** The contract has had no outside audit yet, so one balance is capped at 100 USD. When it is spent you can top it up again.
 
-[▶ Watch the 2-minute video](assets/promo-en.mp4) · [по-русски](assets/promo-ru.mp4)
+**English**
+
+https://github.com/user-attachments/assets/a5004687-442d-4a5b-9caa-b0679f4a8855
+
+**Русский**
+
+https://github.com/user-attachments/assets/9dfeeba9-fc35-41f3-9034-5a865a8dd32a
 
 ## How to open it
 
