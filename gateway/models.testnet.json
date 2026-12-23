@@ -1,0 +1,93 @@
+{
+  "groups": [
+    {
+      "task": "fast",
+      "icon": "⚡",
+      "title": {"en": "Quick answers", "ru": "Быстрые ответы", "zh": "快速回答"},
+      "best": "kai-testnet-small"
+    },
+    {
+      "task": "smart",
+      "icon": "🧠",
+      "title": {"en": "Hard questions", "ru": "Сложные вопросы", "zh": "复杂问题"},
+      "best": "kai-testnet",
+      "cheaper": "kai-testnet-small"
+    },
+    {
+      "task": "write",
+      "icon": "✍️",
+      "title": {"en": "Writing and translation", "ru": "Тексты и переводы", "zh": "写作与翻译"},
+      "best": "kai-testnet",
+      "cheaper": "kai-testnet-small"
+    },
+    {
+      "task": "image",
+      "icon": "🎨",
+      "title": {"en": "Pictures", "ru": "Картинки", "zh": "生成图片"},
+      "best": "kai-testnet-image",
+      "cheaper": "kai-testnet-image-small"
+    }
+  ],
+  "models": [
+    {
+      "id": "kai-testnet",
+      "name": "Made-up model",
+      "source_id": "made-up",
+      "licence": "MIT",
+      "context": 32000,
+      "max_output": 2000,
+      "typical_output": 100,
+      "input": "100",
+      "output": "1000",
+      "reasoning": true,
+      "description": {
+        "en": "Made-up model of the test server: it knows nothing and thinks before it answers.",
+        "ru": "Выдуманная модель тестового сервера: ничего не знает, думает перед ответом.",
+        "zh": "测试服务器的虚构模型：什么都不知道，回答前会思考。"
+      }
+    },
+    {
+      "id": "kai-testnet-small",
+      "name": "Made-up model, small",
+      "source_id": "made-up",
+      "licence": "MIT",
+      "context": 32000,
+      "max_output": 2000,
+      "typical_output": 100,
+      "input": "20",
+      "output": "200",
+      "reasoning": false,
+      "description": {
+        "en": "Smaller made-up model of the test server: quick and cheaper.",
+        "ru": "Выдуманная модель тестового сервера поменьше: быстрая и дешевле.",
+        "zh": "测试服务器较小的虚构模型：快速，更便宜。"
+      }
+    },
+    {
+      "id": "kai-testnet-image",
+      "name": "Made-up picture model",
+      "source_id": "made-up-image",
+      "licence": "Apache-2.0",
+      "kind": "image",
+      "images": {"1024x1024": "0.05"},
+      "description": {
+        "en": "Made-up picture model of the test server: draws the same small picture for every text.",
+        "ru": "Выдуманная модель картинок тестового сервера: на любой текст рисует одну и ту же маленькую картинку.",
+        "zh": "测试服务器的虚构图片模型：对任何文字都画同一张小图。"
+      }
+    },
+    {
+      "id": "kai-testnet-image-small",
+      "name": "Made-up picture model, small",
+      "source_id": "made-up-image",
+      "licence": "Apache-2.0",
+      "kind": "image",
+      "images": {"1024x1024": "0.02"},
+      "description": {
+        "en": "Smaller made-up picture model of the test server: cheaper, the same small picture.",
+        "ru": "Выдуманная модель картинок поменьше: дешевле, та же маленькая картинка.",
+        "zh": "测试服务器较小的虚构图片模型：更便宜，同一张小图。"
+      }
+    }
+  ]
+}

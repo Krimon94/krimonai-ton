@@ -1,0 +1,30 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Node / tooling
+node_modules/
+dist/
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+wallet*.json
+mnemonic*
+
+# OS
+.DS_Store
+
+# Gateway data
+*.db
+*.db-wal
+*.db-shm
+gateway/models.json
+gateway/regions.txt
+gateway/countries.txt
+gateway/regions/local-networks.txt
+.claude/
+settings*.json

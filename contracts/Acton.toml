@@ -1,0 +1,41 @@
+[package]
+name = "krimonai-contracts"
+description = "KrimonAi.ton PaymentChannel"
+version = "0.1.0"
+license = "FSL-1.1-ALv2"
+
+[toolchain]
+acton = "1.2.1"
+
+[contracts.PaymentChannel]
+display-name = "PaymentChannel"
+src = "contracts/PaymentChannel.tolk"
+depends = []
+
+[contracts.JettonMinter]
+display-name = "JettonMinter (tests only)"
+src = "contracts/testjetton/JettonMinter.tolk"
+depends = ["JettonWallet"]
+
+[contracts.JettonWallet]
+display-name = "JettonWallet (tests only)"
+src = "contracts/testjetton/JettonWallet.tolk"
+depends = []
+
+[test]
+
+[fmt]
+width = 100
+ignore = []
+
+[scripts]
+
+[import-mappings]
+acton = ".acton"
+contracts = "contracts"
+gen = "gen"
+tests = "tests"
+wrappers = "wrappers"
+
+# Check full Acton.toml reference and all available keys:
+# https://ton-blockchain.github.io/acton/docs/acton-toml

@@ -1,0 +1,189 @@
+{
+  "groups": [
+    {
+      "task": "fast",
+      "icon": "⚡",
+      "title": {
+        "en": "Quick answers",
+        "ru": "Быстрые ответы",
+        "zh": "快速回答"
+      },
+      "best": "kai-example-small"
+    },
+    {
+      "task": "smart",
+      "icon": "🧠",
+      "title": {
+        "en": "Hard questions",
+        "ru": "Сложные вопросы",
+        "zh": "复杂问题"
+      },
+      "best": "kai-example",
+      "cheaper": "kai-example-small",
+      "closed": "kai-example-closed"
+    },
+    {
+      "task": "code",
+      "icon": "💻",
+      "title": {
+        "en": "Code",
+        "ru": "Код",
+        "zh": "编程"
+      },
+      "best": "kai-example-coder",
+      "cheaper": "kai-example-small"
+    },
+    {
+      "task": "long",
+      "icon": "📄",
+      "title": {
+        "en": "Long documents",
+        "ru": "Длинные документы",
+        "zh": "长文档"
+      },
+      "best": "kai-example-long"
+    },
+    {
+      "task": "write",
+      "icon": "✍️",
+      "title": {
+        "en": "Writing and translation",
+        "ru": "Тексты и переводы",
+        "zh": "写作与翻译"
+      },
+      "best": "kai-example",
+      "cheaper": "kai-example-small"
+    },
+    {
+      "task": "study",
+      "icon": "🎓",
+      "title": {
+        "en": "Study",
+        "ru": "Учёба",
+        "zh": "学习"
+      },
+      "best": "kai-example",
+      "cheaper": "kai-example-long"
+    },
+    {
+      "task": "business",
+      "icon": "💼",
+      "title": {
+        "en": "Business letters",
+        "ru": "Деловые письма",
+        "zh": "商务信函"
+      },
+      "best": "kai-example",
+      "cheaper": "kai-example-small"
+    },
+    {
+      "task": "image",
+      "icon": "🎨",
+      "title": {
+        "en": "Pictures",
+        "ru": "Картинки",
+        "zh": "生成图片"
+      },
+      "best": "kai-example-image"
+    }
+  ],
+  "models": [
+    {
+      "id": "kai-example",
+      "name": "Example",
+      "source_id": "name-at-the-source",
+      "licence": "MIT",
+      "context": 32000,
+      "max_output": 8000,
+      "typical_output": 500,
+      "input": "0.25",
+      "cached_input": "0.05",
+      "output": "1",
+      "reasoning": true,
+      "description": {
+        "en": "Made-up model for tests: hard questions, thinks before it answers.",
+        "ru": "Выдуманная модель для проверок: сложные вопросы, думает перед ответом.",
+        "zh": "用于测试的虚构模型：复杂问题，回答前会思考。"
+      }
+    },
+    {
+      "id": "kai-example-small",
+      "name": "Example Small",
+      "source_id": "small-name-at-the-source",
+      "licence": "Apache-2.0",
+      "context": 16000,
+      "max_output": 4000,
+      "typical_output": 300,
+      "input": "0.05",
+      "output": "0.1",
+      "description": {
+        "en": "Made-up model for tests: quick and cheap.",
+        "ru": "Выдуманная модель для проверок: быстро и дёшево.",
+        "zh": "用于测试的虚构模型：快速又便宜。"
+      }
+    },
+    {
+      "id": "kai-example-coder",
+      "name": "Example Coder",
+      "source_id": "coder-name-at-the-source",
+      "licence": "Apache-2.0",
+      "context": 64000,
+      "max_output": 8000,
+      "typical_output": 800,
+      "input": "0.1",
+      "output": "0.5",
+      "description": {
+        "en": "Made-up model for tests: writes and fixes code.",
+        "ru": "Выдуманная модель для проверок: пишет и исправляет код.",
+        "zh": "用于测试的虚构模型：编写和修复代码。"
+      }
+    },
+    {
+      "id": "kai-example-long",
+      "name": "Example Long",
+      "source_id": "long-name-at-the-source",
+      "licence": "MIT",
+      "context": 1000000,
+      "max_output": 16000,
+      "typical_output": 500,
+      "input": "0.15",
+      "output": "0.6",
+      "description": {
+        "en": "Made-up model for tests: long documents, about 2,000 pages.",
+        "ru": "Выдуманная модель для проверок: длинные документы, около 2 000 страниц.",
+        "zh": "用于测试的虚构模型：长文档，约 2,000 页。"
+      }
+    },
+    {
+      "id": "kai-example-closed",
+      "name": "Example, closed",
+      "source_id": "closed-name-at-the-source",
+      "licence": "maker's terms",
+      "context": 32000,
+      "max_output": 8000,
+      "typical_output": 500,
+      "input": "2",
+      "output": "10",
+      "reasoning": false,
+      "closed": "anthropic",
+      "description": {
+        "en": "Made-up closed model for tests: on the site only, where its maker allows it.",
+        "ru": "Выдуманная закрытая модель для проверок: только на сайте и там, где её разрешает производитель.",
+        "zh": "用于测试的虚构闭源模型：仅在网站上，并且仅在其开发者允许的地区。"
+      }
+    },
+    {
+      "id": "kai-example-image",
+      "name": "Example Image",
+      "source_id": "image-name-at-the-source",
+      "licence": "Apache-2.0",
+      "kind": "image",
+      "images": {"1024x1024": "0.01"},
+      "description": {
+        "en": "Made-up model for tests: makes a picture from a text.",
+        "ru": "Выдуманная модель для проверок: рисует картинку по тексту.",
+        "zh": "用于测试的虚构模型：根据文字生成图片。"
+      }
+    }
+  ]
+}

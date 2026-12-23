@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KrimonAi.ton — user journey mockup v0.12</title>
+<style>
+  :root {
+    --page: #05070b; --bg: #0b0f17; --surface: #151b26; --surface2: #1d2533; --line: #263042; --menu: #222b3b;
+    --text: #f2f5fa; --muted: #8a96ab; --accent: #3b9bff; --accent-soft: rgba(59,155,255,.16);
+    --green: #35c27a; --red: #ff5b5b; --gold: #f5b942; --shadow: rgba(0,0,0,.5);
+    --r: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  body.light {
+    --page: #e9edf3; --bg: #f2f2f7; --surface: #ffffff; --surface2: #f2f4f8; --line: #dfe3ea; --menu: #ffffff;
+    --text: #0b1220; --muted: #6b7587; --accent: #2481cc; --accent-soft: rgba(36,129,204,.10);
+    --green: #1f9d5c; --red: #e5393b; --shadow: rgba(20,30,50,.18);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); }
+  header.page { padding: 28px 32px 8px; max-width: 1400px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; }
+  header.page div { flex: 1; }
+  header.page h1 { font-size: 22px; margin: 0 0 6px; }
+  header.page p { color: var(--muted); margin: 0; font-size: 14px; max-width: 900px; line-height: 1.5; }
+  .themebtn { flex: none !important; display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 3px; cursor: pointer; user-select: none; }
+  .themebtn span { padding: 8px 16px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  body:not(.light) .themebtn .d, body.light .themebtn .l { background: var(--accent); color: #fff; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; padding: 24px 32px 48px; max-width: 1400px; margin: 0 auto; }
+  figure { margin: 0; width: 320px; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+  figcaption b { color: var(--text); }
+  .phone { width: 320px; height: 660px; background: var(--bg); border: 1px solid var(--line); border-radius: 36px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .top { display: flex; align-items: center; gap: 6px; padding: 16px 14px 10px; }
+  .logo { font-weight: 800; letter-spacing: -.3px; font-size: 16px; margin-right: auto; }
+  .logo span { color: var(--accent); }
+  .ic { width: 32px; height: 32px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted); flex: none; }
+  .ic svg { width: 18px; height: 18px; }
+  .pill { height: 32px; padding: 0 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: flex; align-items: center; font-size: 13px; font-weight: 600; gap: 6px; white-space: nowrap; }
+  .pill.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pill.money { color: var(--green); }
+  .tabs2 { display: flex; gap: 8px; padding: 0 14px 10px; }
+  .tabs2 div { flex: 1; text-align: center; padding: 9px 0; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
+  .tabs2 div.on { border-color: var(--accent); color: var(--accent); }
+  .mid { flex: 1; overflow: hidden; padding: 0 14px; position: relative; }
+  .hero { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .orbit { width: 170px; height: 170px; border-radius: 50%; border: 1px dashed var(--accent); display: grid; place-items: center; position: relative; box-shadow: 0 0 60px var(--accent-soft) inset; }
+  .orbit::before { content: ""; position: absolute; inset: 22px; border-radius: 50%; border: 1px solid var(--accent-soft); }
+  .orbit b { font-size: 18px; } .orbit b span { color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 13px; margin: 18px 10px 0; line-height: 1.5; }
+  .hero a { color: var(--accent); font-size: 14px; font-weight: 600; margin-top: 12px; text-decoration: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 8px; }
+  .chip { font-size: 12px; padding: 7px 10px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--line); }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .input { margin: 0 10px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); padding: 10px 8px 8px; }
+  .input .ph { color: var(--muted); font-size: 14px; height: 30px; padding-left: 4px; }
+  .input .bar { display: flex; align-items: center; gap: 6px; }
+  .input .bar .grow { margin-right: auto; }
+  .clip { width: 34px; height: 34px; display: grid; place-items: center; color: var(--muted); flex: none; }
+  .clip svg { width: 22px; height: 22px; }
+  .coin { width: 30px; height: 30px; border-radius: 50%; flex: none; display: block; }
+  .gold { color: var(--gold); font-style: normal; }
+  .tap { width: 34px; height: 34px; display: grid; place-items: center; flex: none; border-radius: 50%; }
+  .tap .coin { width: 22px; height: 22px; }
+  .send { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; color: #fff; flex: none; }
+  .send svg { width: 18px; height: 18px; }
+  .send.off { background: var(--surface2); color: var(--muted); }
+  .locked { filter: blur(1.5px); opacity: .55; }
+  .lockbadge { position: absolute; left: 50%; transform: translate(-50%, -50%); top: 50%; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 14px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .foot { text-align: center; font-size: 11px; color: var(--muted); padding: 8px 14px 18px; line-height: 1.5; }
+  .foot b { color: var(--text); font-weight: 600; }
+  .sheet { position: absolute; inset: 108px 0 0; background: var(--surface); border-radius: 22px 22px 0 0; border-top: 1px solid var(--line); padding: 16px 14px; overflow: hidden; }
+  .sheet h3 { margin: 0 0 4px; font-size: 18px; }
+  .sub { color: var(--muted); font-size: 12px; margin-bottom: 12px; line-height: 1.45; }
+  .big { font-size: 30px; font-weight: 800; letter-spacing: -.5px; } .big small { font-size: 16px; color: var(--muted); font-weight: 600; }
+  .list { background: var(--surface2); border-radius: var(--r); overflow: hidden; margin: 10px 0; }
+  .li { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .li:last-child { border-bottom: 0; }
+  .li .t { margin-right: auto; } .li .t small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .li .v { color: var(--muted); font-size: 13px; text-align: right; }
+  .li.active { box-shadow: inset 3px 0 0 var(--accent); }
+  .tag { font-size: 10px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 6px; margin-left: 6px; }
+  .more { color: var(--muted); font-size: 18px; padding: 0 4px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+  .seg div { text-align: center; padding: 8px 0; border-radius: 10px; background: var(--surface2); border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+  .seg div.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .seg2 { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface2); border-radius: 10px; padding: 3px; margin: 8px 0; }
+  .seg2.three { grid-template-columns: 1fr 1fr 1fr; }
+  .seg2 div { text-align: center; padding: 6px 0; border-radius: 8px; font-size: 13px; }
+  .seg2 div.on { background: var(--accent); color: #fff; }
+  .btn { display: block; text-align: center; padding: 12px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 600; font-size: 15px; margin-top: 10px; }
+  .btn.gray { background: var(--surface2); color: var(--text); }
+  .btn.red { background: transparent; color: var(--red); border: 1px solid var(--red); }
+  .note { font-size: 12px; color: var(--muted); background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; line-height: 1.45; margin-top: 10px; }
+  .note b { color: var(--text); }
+  .chev::after { content: "›"; color: var(--muted); font-size: 18px; margin-left: 6px; }
+  .social { display: flex; justify-content: center; gap: 14px; margin-top: 14px; }
+  .social .ic img { width: 18px; height: 18px; }
+  .social .ic.tg { background: none; border: 0; } .social .ic.tg img { width: 32px; height: 32px; }
+  body:not(.light) .gh { filter: invert(1); }
+  .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  .copy { font-size: 11px; color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 3px 7px; white-space: nowrap; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .stats div { background: var(--surface2); border-radius: 12px; padding: 10px; font-size: 11px; color: var(--muted); }
+  .stats b { display: block; color: var(--text); font-size: 17px; margin-top: 3px; }
+  .msg { border-radius: 16px; padding: 9px 12px; font-size: 13px; line-height: 1.45; margin: 8px 0; max-width: 86%; }
+  .msg.me { background: var(--accent); color: #fff; margin-left: auto; }
+  .msg.ai { background: var(--surface); border: 1px solid var(--line); }
+  .media { width: 200px; height: 130px; border-radius: 14px; background: linear-gradient(135deg, #f0a35e, #b0507a 55%, #3b3f8f); position: relative; margin-top: 4px; }
+  .media::after { content: "generated image"; position: absolute; left: 10px; bottom: 8px; font-size: 10px; color: rgba(255,255,255,.85); }
+  .mact { display: flex; gap: 6px; margin: 6px 0 4px; }
+  .mact span { font-size: 12px; padding: 6px 10px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--line); display: flex; gap: 5px; align-items: center; }
+  .mact svg { width: 14px; height: 14px; }
+  .receipt { font-size: 11px; color: var(--muted); margin: 2px 0 8px 4px; display: flex; align-items: center; gap: 6px; }
+  .receipt .coin { width: 14px; height: 14px; }
+  .snack { position: absolute; left: 12px; right: 12px; bottom: 150px; background: var(--menu); border: 1px solid var(--line); box-shadow: 0 8px 24px var(--shadow); border-radius: 12px; padding: 10px 12px; font-size: 12px; display: flex; gap: 8px; align-items: center; }
+  .snack .coin { width: 20px; height: 20px; }
+  .search { background: var(--surface2); border-radius: 10px; padding: 8px 10px; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .mrow .t b { font-weight: 600; }
+  .mrow .v { font-size: 11px; line-height: 1.4; }
+  .variants { display: flex; gap: 14px; margin-top: 10px; }
+  .variants div { text-align: center; font-size: 11px; color: var(--muted); }
+  .variants .send { margin: 0 auto 6px; width: 44px; height: 44px; }
+  .variants .send svg { width: 22px; height: 22px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
+  .card h4 { margin: 0 0 6px; font-size: 14px; }
+  .wait { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 30px; }
+  .spin { width: 54px; height: 54px; border-radius: 50%; border: 4px solid var(--surface2); border-top-color: var(--accent); margin-bottom: 16px; }
+  .ic .sun { display: block; } .ic .moon { display: none; }
+  body.light .ic .sun { display: none; } body.light .ic .moon { display: block; }
+  .custom { display: flex; align-items: center; gap: 8px; background: var(--surface2); border: 1px solid var(--accent); border-radius: 10px; padding: 8px 10px; font-size: 14px; font-weight: 600; margin: 6px 0; }
+  .custom small { color: var(--muted); font-weight: 400; font-size: 11px; margin-left: auto; }
+  .grab { width: 36px; height: 5px; border-radius: 3px; background: var(--line); margin: -6px auto 12px; }
+  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+  .picker { position: absolute; left: 0; right: 0; bottom: 0; top: 150px; background: var(--surface); border-radius: 22px 22px 0 0; border-top: 1px solid var(--line); padding: 16px 14px; overflow: hidden; }
+  .picker h3 { margin: 0 0 10px; font-size: 17px; }
+  .sec { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin: 10px 2px 0; }
+  .check { color: var(--accent); font-weight: 800; font-size: 16px; width: 16px; text-align: center; }
+  .caps2 { display: inline-flex; gap: 4px; margin-left: 4px; }
+  .caps2 i { font-style: normal; font-size: 9px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 1px 4px; }
+  .lnk { color: var(--accent); text-decoration: none; }
+  :root { --warn: #f5a524; --warn-soft: rgba(245,165,36,.14); }
+  body.light { --warn: #b86e00; --warn-soft: rgba(245,165,36,.16); }
+  .banner { margin: 0 10px 10px; border-radius: 14px; background: var(--warn-soft); border: 1px solid var(--warn); padding: 10px 12px; font-size: 12px; line-height: 1.45; color: var(--text); }
+  .banner b { color: var(--warn); }
+  .banner .bbtn { display: inline-block; margin-top: 8px; padding: 7px 12px; border-radius: 10px; background: var(--warn); color: #fff; font-weight: 700; font-size: 12px; }
+  .menu { position: absolute; right: 14px; top: 138px; width: 210px; background: var(--menu); border: 1px solid var(--line); border-radius: 12px; font-size: 13px; box-shadow: 0 10px 30px var(--shadow); z-index: 2; }
+  .menu div { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .menu div:last-child { border: 0; font-size: 11px; color: var(--muted); }
+  .menu .on { background: var(--accent-soft); }
+  .btn.warn { background: var(--warn); }
+  .btn.off { background: var(--surface2); color: var(--muted); }
+  .steps { margin: 10px 0; padding: 0; list-style: none; counter-reset: st; }
+  .steps li { counter-increment: st; position: relative; padding: 0 0 10px 30px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+  .steps li b { color: var(--text); }
+  .steps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--surface2); color: var(--text); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  .li.closing { box-shadow: inset 3px 0 0 var(--warn); }
+  .tag.warn { color: var(--warn); background: var(--warn-soft); }
+  .empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 28px; }
+  .empty .eic { width: 76px; height: 76px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 16px; }
+  .empty .eic svg { width: 36px; height: 36px; }
+  .empty h3 { margin: 0 0 6px; font-size: 18px; }
+  .empty p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .empty .btn { padding: 11px 22px; margin-top: 16px; }
+  .mhead { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .mlogo { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 16px; flex: none; }
+  .mhead h3 { margin: 0; } .mhead small { color: var(--muted); font-size: 12px; }
+  .kv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .kv div { background: var(--surface2); border-radius: 12px; padding: 9px 10px; font-size: 11px; color: var(--muted); }
+  .kv b { display: block; color: var(--text); font-size: 14px; margin-top: 2px; }
+  .good { margin: 6px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+  .good b { color: var(--text); font-weight: 600; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); padding: 0 32px; max-width: 1400px; margin: 0 auto; }
+  .legend span::before { content: "●"; margin-right: 6px; color: var(--gold); }
+  .legend i { font-style: normal; }
+  .legend i::before { content: "◌"; margin-right: 6px; }
+  .coin.usdt { background: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMDA5MzkzOwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgICBmaWxsLXJ1bGU6IGV2ZW5vZGQ7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnIGlkPSJMYXllcl8xLTIiIGRhdGEtbmFtZT0iTGF5ZXIgMSI+CiAgICA8Zz4KICAgICAgPGNpcmNsZSBjbGFzcz0iY2xzLTEiIGN4PSI0MDAiIGN5PSI0MDAiIHI9IjQwMCIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik00MDAuNDksNDI4LjU5YzY4Ljc5LDAsMTI2LjI4LTExLjYzLDE0MC4zMy0yNy4xNy0xMS45My0xMy4xOC01NS4wOC0yMy41Ni0xMDkuODgtMjYuNHYzMi44M2MtOS44MS41MS0yMC4wMS43Ni0zMC40Ni43NnMtMjAuNjUtLjI1LTMwLjQ4LS43NnYtMzIuODNjLTU0Ljc4LDIuODQtOTcuOTUsMTMuMjItMTA5Ljg4LDI2LjQsMTQuMDcsMTUuNTQsNzEuNTcsMjcuMTcsMTQwLjM2LDI3LjE3Wk01MjIuNzEsMjc0LjA2djQ1LjIxaC05MS43N3YzMS4zNWM2NC40NiwzLjM1LDExMi44MywxNy4xMywxMTMuMTksMzMuNjJ2MzQuMzhjLS4zNiwxNi40OS00OC43MywzMC4yNC0xMTMuMTksMzMuNnY3Ni45NGgtNjAuOTN2LTc2Ljk0Yy02NC40Ni0zLjM1LTExMi44MS0xNy4xMS0xMTMuMTctMzMuNnYtMzQuMzhjLjM2LTE2LjQ5LDQ4LjcxLTMwLjI3LDExMy4xNy0zMy42MnYtMzEuMzVoLTkxLjc3di00NS4yMWgyNDQuNDhaTTI0Mi4xNSwyMDIuMTFoMzIyLjE2YzcuNywwLDE0Ljc5LDQuMDUsMTguNjMsMTAuNjNsOTMuODUsMTYxLjE2YzQuODYsOC4zNiwzLjQyLDE4LjkxLTMuNTIsMjUuNjhsLTI1OC4zNCwyNTIuMThjLTguMzgsOC4xNy0yMS44NCw4LjE3LTMwLjIsMEwxMjYuNzEsMzk5LjkyYy03LjA5LTYuOTQtOC40My0xNy43OS0zLjItMjYuMTlsMTAwLjMzLTE2MS40OWMzLjkxLTYuMjgsMTAuODUtMTAuMTIsMTguMzItMTAuMTJaIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=") center / contain no-repeat; }
+  .coin.gram { background: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjUwIiBmaWxsPSIjMzBBMUY1Ii8+PHJlY3QgeD0iLjUiIHk9Ii41IiB3aWR0aD0iOTkiIGhlaWdodD0iOTkiIHJ4PSI0OS41IiBzdHJva2U9IiMwMDAiIHN0cm9rZS1vcGFjaXR5PSIuMDYiLz48cGF0aCBkPSJNNjAuNDEgMjYuNzVIMzkuNTljLTIuNzcyIDAtNC4xNTkgMC01LjQxMy4zODhhOC42OTEgOC42OTEgMCAwIDAtMy4wMjggMS42NTNjLTEuMDA1Ljg0Ni0xLjc1NCAyLjAxMi0zLjI1NCA0LjM0NEwyMS4yNzcgNDMuNDNjLS45OSAxLjU0LTEuNDg2IDIuMzExLTEuNjIgMy4xMjItLjExOS43MTUtLjA0IDEuNDUuMjI4IDIuMTIzLjMwNC43NjQuOTUxIDEuNDExIDIuMjQ3IDIuNzA3bDI0LjU5IDI0LjU5YzEuMTQ4IDEuMTQ4IDEuNzIxIDEuNzIyIDIuMzgzIDEuOTM2LjU4Mi4xOSAxLjIwOC4xOSAxLjc5IDAgLjY2MS0uMjE0IDEuMjM1LS43ODggMi4zODItMS45MzVsMjQuNTkxLTI0LjU5MWMxLjI5Ni0xLjI5NiAxLjk0My0xLjk0MyAyLjI0Ny0yLjcwN2EzLjk4MiAzLjk4MiAwIDAgMCAuMjI4LTIuMTIzYy0uMTM0LS44MS0uNjMtMS41ODEtMS42Mi0zLjEyMmwtNi42MTgtMTAuMjk1Yy0xLjUtMi4zMzItMi4yNS0zLjQ5OC0zLjI1NC00LjM0NGE4LjY5MiA4LjY5MiAwIDAgMC0zLjAyOC0xLjY1M2MtMS4yNTUtLjM4OC0yLjY0LS4zODgtNS40MTQtLjM4OHoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNTYuNDY5IDM0Ljg3MWMuMzM4LS45MTQgMS42MzEtLjkxNCAxLjk3IDBsMi4zMzcgNi4zMTdjLjE0LjM4LjQ0LjY3OS44MTkuODJsNi4zMTcgMi4zMzdjLjkxNC4zMzguOTE0IDEuNjMgMCAxLjk3bC02LjMxNyAyLjMzN2MtLjM4LjE0LS42NzkuNDQtLjgyLjgxOGwtMi4zMzcgNi4zMTdjLS4zMzguOTE1LTEuNjMxLjkxNS0xLjk3IDBsLTIuMzM3LTYuMzE3Yy0uMTQtLjM3OS0uNDQtLjY3OC0uODE5LS44MThsLTYuMzE2LTIuMzM4Yy0uOTE1LS4zMzgtLjkxNS0xLjYzMSAwLTEuOTdsNi4zMTYtMi4zMzdjLjM4LS4xNC42NzktLjQ0LjgyLS44MTlsMi4zMzctNi4zMTd6IiBmaWxsPSIjMzBBMUY1Ii8+PC9zdmc+") center / contain no-repeat; }
+  .coin.faded { filter: grayscale(1); opacity: .5; }
+  .mid .list, .mid .search { background: var(--surface); }
+  h2.part { max-width: 1400px; margin: 24px auto 0; padding: 0 32px; font-size: 20px; }
+  .picker.auto { top: auto; padding-bottom: 20px; }
+  .picker.auto h3 { margin-bottom: 4px; }
+  .sub.center { text-align: center; margin: 12px 0 0; }
+  .empty .alt { margin-top: 14px; }
+  .empty p b { color: var(--text); }
+  .input .ph.typed, .search.typed { color: var(--text); }
+  .att { display: flex; align-items: center; gap: 10px; padding: 0 4px 10px; font-size: 12px; }
+  .att small { display: block; color: var(--muted); font-size: 11px; }
+  .att .thumb { width: 40px; height: 40px; border-radius: 9px; background: linear-gradient(160deg, #d9dfe8, #9fb0c6); }
+  .att .rm { margin-left: auto; color: var(--muted); } .att .rm svg { width: 18px; height: 18px; display: block; }
+  .snack.low { position: static; margin: 0 10px 8px; justify-content: space-between; box-shadow: none; }
+  .caret { display: inline-block; width: 7px; height: 14px; border-radius: 2px; background: var(--accent); margin-left: 4px; vertical-align: -2px; }
+  .fail { font-size: 12px; line-height: 1.45; color: var(--muted); background: var(--warn-soft); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+  .fail b { color: var(--text); }
+  .fail .copy { display: inline-block; margin: 6px 6px 0 0; }
+  .tag, .li .v, .snack b, .custom { white-space: nowrap; }
+  .ok { display: flex; gap: 10px; align-items: center; font-size: 13px; line-height: 1.5; border-radius: 12px; background: var(--surface2); padding: 10px 12px; }
+  .ok svg { width: 22px; height: 22px; color: var(--green); flex: none; }
+  .spin.sm { width: 18px; height: 18px; border-width: 2px; margin: 0; flex: none; border-color: var(--line); border-top-color: var(--accent); }
+  .media { height: var(--mh, 130px); }
+  .media.vid { height: 92px; background: linear-gradient(160deg, #16305c, #0c1730 60%, #2a5f8f); display: grid; place-items: center; }
+  .media.vid::after { content: "generated video"; }
+  .play { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.92); color: #0b1220; display: grid; place-items: center; flex: none; } .play svg { width: 18px; height: 18px; }
+  .audio { display: flex; align-items: center; gap: 10px; width: 240px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 8px 12px 8px 8px; }
+  .audio .play { width: 32px; height: 32px; background: var(--accent); color: #fff; }
+  .track { flex: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) 30%, var(--line) 30%); }
+  .audio small { color: var(--muted); font-size: 11px; }
+  .making { display: flex; align-items: center; gap: 12px; font-size: 13px; } .making .spin { width: 26px; height: 26px; border-width: 3px; margin: 0; flex: none; }
+  .making small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .menu.chatmenu { top: 100px; width: 150px; } .menu.chatmenu div:last-child { font-size: 13px; }
+  .menu .danger { color: var(--red) !important; }
+  .eic.bad { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--warn-soft); color: var(--warn); margin-bottom: 14px; } .eic.bad svg { width: 30px; height: 30px; }
+  .wait .btn { width: 100%; } .wait .note { text-align: left; }
+  .picker .wait { padding-top: 10px; }
+  .banner.calm { background: var(--surface); border-color: var(--line); } .banner.calm b { color: var(--text); }
+  .agree { display: flex; gap: 10px; font-size: 13px; line-height: 1.4; background: var(--surface2); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; }
+  .agree ul { margin: 4px 0 0; padding-left: 15px; color: var(--muted); font-size: 12px; } .agree li { margin-top: 2px; }
+  .box { width: 20px; height: 20px; flex: none; border-radius: 6px; border: 2px solid var(--muted); display: grid; place-items: center; }
+  .box.on { background: var(--accent); border-color: var(--accent); } .box.on::after { content: ""; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+  .prose { font-size: 13px; line-height: 1.5; } .prose h4 { font-size: 14px; margin: 14px 0 4px; } .prose p { margin: 0 0 6px; color: var(--muted); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="clip" viewBox="0 0 24 24"><path d="M21 11.5 12.6 19.9a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6L15.2 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12 3.5 13.9z" fill="currentColor"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.2"/><path d="M12 15.5V8.5M9 11.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11M6.5 10 12 15.5 17.5 10M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="bubble" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16H6.5h0A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 8.5h7M8.5 11.5h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+
+<header class="page">
+  <div>
+    <h1>KrimonAi.ton — user journey, mobile first (mockup v0.12)</h1>
+    <p>Rough layout only: positions, states and texts. Spec: <code>docs/user-journey.md</code> v0.9. Screens follow the user's path. Sheets open below New chat / Chats, so those two stay on every screen. Example values (prices, balances, address) are invented. Coin, Telegram and GitHub icons are the owners' official files from <code>assets/brand/</code>, embedded in this page so it opens anywhere.</p>
+  </div>
+  <div class="themebtn" onclick="document.body.classList.toggle('light')"><span class="d">Dark</span><span class="l">Light</span></div>
+</header>
+<div class="legend"><span>Gold marks = Claude's proposals, waiting for Denis</span></div>
+
+<h2 class="part">1. Start and login</h2>
+<div class="row">
+
+  <!-- S1 -->
+  <figure id="S1">
+    <div class="phone">
+      <div class="top">
+        <div class="logo">krimonai<span>.ton</span></div>
+        <div class="ic"><svg class="sun"><use href="#sun"/></svg><svg class="moon"><use href="#moon"/></svg></div><div class="ic">EN</div>
+        <div class="pill accent">Connect</div>
+      </div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="hero">
+        <div class="orbit"><b>krimonai<span>.ton</span></b></div>
+        <p>AI chat and API on TON.<br>Pay per request from your own channel.<br>Withdraw unspent money any time.</p>
+        <a>See models and prices ›</a>
+      </div></div>
+      <div style="position:relative">
+        <div class="input locked"><div class="ph">Type a message…</div><div class="bar"><div class="clip"><svg><use href="#clip"/></svg></div><div class="pill grow">Model ▾</div><div class="send off"><svg><use href="#arrow"/></svg></div></div></div>
+        <div class="lockbadge">Connect wallet to start</div>
+      </div>
+      <div class="foot">AI models can make mistakes. Verify important information.</div>
+    </div>
+    <figcaption><b>S1 Guest.</b> Logo ring centred in the free area. Theme, language code, Connect. New chat / Chats / input open TON Connect. Models and prices are open without login.</figcaption>
+  </figure>
+
+  <!-- S2 -->
+  <figure id="S2">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic"><svg class="sun"><use href="#sun"/></svg><svg class="moon"><use href="#moon"/></svg></div><div class="ic">EN</div><div class="pill accent">Connect</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet">
+        <h3>Models and prices</h3>
+        <div class="search">Search models</div>
+        <div class="chips" style="padding:0 0 4px"><div class="chip on">All</div><div class="chip">Text</div><div class="chip">Image</div><div class="chip">Video</div><div class="chip">Audio</div></div>
+        <div class="list">
+          <div class="li mrow"><span class="t"><b>DeepSeek V3</b><small>Text · code · 128K context</small></span><span class="v">$0.31 in<br>$1.25 out</span></div>
+          <div class="li mrow"><span class="t"><b>Qwen3 235B</b><small>Text · reasoning · 128K</small></span><span class="v">$0.20 in<br>$0.67 out</span></div>
+          <div class="li mrow"><span class="t"><b>Llama 4 Maverick</b><small>Text · images in · 1M</small></span><span class="v">$0.20 in<br>$0.70 out</span></div>
+          <div class="li mrow"><span class="t"><b>FLUX.1 schnell</b><small>Image generation</small></span><span class="v">$0.004<br>per image</span></div>
+          <div class="li mrow"><span class="t"><b>Wan 2.2</b><small>Video generation</small></span><span class="v">$0.06<br>per second</span></div>
+        </div>
+        <div class="sub">Text prices per 1M tokens. Each request is paid from your own channel. Withdraw unspent money any time.</div>
+      </div>
+    </div>
+    <figcaption><b>S2 Models and prices.</b> Open to guests (Denis). Filters, search, our USD prices (upstream × 1.12). Tap a model → card with "Start chat with this model".</figcaption>
+  </figure>
+
+  <!-- S1a -->
+  <figure id="S1a">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic"><svg class="sun"><use href="#sun"/></svg><svg class="moon"><use href="#moon"/></svg></div><div class="ic">EN</div><div class="pill accent">Connect</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Before you connect</h3><div class="sub">Please read and confirm. Without this you can still look at models and prices.</div><div class="agree"><i class="box on"></i><div><b>I may use this service</b><ul><li>I am 18 or older.</li><li>I am not in, and do not live in, Iran, North Korea, Cuba, Crimea, the Donetsk and Luhansk regions, or another place under comprehensive US sanctions.</li><li>I am not on a sanctions list and do not act for anyone who is.</li><li>I do not pay from the United States.</li></ul></div></div><div class="agree"><i class="box"></i><div><b>I accept the <a class="lnk">Terms</a></b> and have read <a class="lnk">Privacy</a>.</div></div><div class="sub">If this is not true, you break the Terms and answer for the consequences yourself.</div><div class="btn off">Continue</div><div class="btn gray">Cancel</div></div>
+    </div>
+    <figcaption><b>S1a Confirm the rules.</b> <i class="gold">●</i> Before the wallet choice. Both boxes start empty; here the first is ticked, so Continue is still locked. Both ticked → S1b. The server keeps the version and the time. Asked again after Log out, on a new device and when the Terms change. Texts: <code>docs/legal</code>, a lawyer reviews them.</figcaption>
+  </figure>
+
+  <!-- S1b -->
+  <figure id="S1b">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic"><svg class="sun"><use href="#sun"/></svg><svg class="moon"><use href="#moon"/></svg></div><div class="ic">EN</div><div class="pill accent">Connect</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Connect your wallet</h3><div class="sub">Your wallet is your account. No e-mail, no password.</div><div class="list"><div class="li"><span class="t">Wallet in Telegram<small>Opens right here</small></span><span class="tag">EASIEST</span></div><div class="li"><span class="t">Tonkeeper</span><span class="chev"></span></div><div class="li"><span class="t">MyTonWallet</span><span class="chev"></span></div><div class="li"><span class="t">Other wallets</span><span class="chev"></span></div></div></div>
+    </div>
+    <figcaption><b>S1b Choose a wallet.</b> Opens from Connect, New chat, Chats or the input. Wallet in Telegram first: it stays inside Telegram. Comes after S1a.</figcaption>
+  </figure>
+
+  <!-- S1c -->
+  <figure id="S1c">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic"><svg class="sun"><use href="#sun"/></svg><svg class="moon"><use href="#moon"/></svg></div><div class="ic">EN</div><div class="pill accent">Connect</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><div class="wait"><div class="spin"></div><h3>Confirm the login in Tonkeeper</h3><div class="sub">This is a signature, not a payment. It costs nothing.</div><div class="note">After confirming, come back to Telegram.</div><div class="btn gray">Open Tonkeeper again</div></div></div>
+    </div>
+    <figcaption><b>S1c Login signature.</b> The wallet signs <code>ton_proof</code>. The text says it is not a payment: people are used to wallets asking for money.</figcaption>
+  </figure>
+
+  <!-- S1d -->
+  <figure id="S1d">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>This is another wallet</h3><div class="sub">Every wallet has its own chats and its own money here. Nothing moves between them.</div><div class="list"><div class="li"><span class="t">alex.ton<small>Your chats and $5.84</small></span><span class="tag">THIS ACCOUNT</span></div><div class="li"><span class="t">UQ…x7y8z9<small>Connected in the wallet app now</small></span></div></div><div class="btn">Connect alex.ton</div><div class="btn gray">Use UQ…x7y8z9 instead</div></div>
+    </div>
+    <figcaption><b>S1d Another wallet.</b> The connected address is not the one this account belongs to: after a session ended, or before a top up. Nothing is merged and nothing is signed until the user chooses. The same screen serves the future passkey login.</figcaption>
+  </figure>
+
+  <!-- S1e -->
+  <figure id="S1e">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic"><svg class="sun"><use href="#sun"/></svg><svg class="moon"><use href="#moon"/></svg></div><div class="ic">EN</div><div class="pill accent">Connect</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="empty"><div class="eic"><svg><use href="#lock"/></svg></div><h3>Log in again</h3><p>Your session has ended. Your chats and money are in place. Connect <b>alex.ton</b> to open them.</p><div class="btn">Connect alex.ton</div><p class="alt"><a class="lnk">Use another wallet</a></p></div></div>
+    </div>
+    <figcaption><b>S1e Session ended.</b> <i class="gold">●</i> Chats are closed until a new login signature. The device still knows the address, so it can say which wallet to connect. After Log out it knows nothing and shows S1.</figcaption>
+  </figure>
+
+</div>
+<h2 class="part">2. Chat</h2>
+<div class="row">
+
+  <!-- S3n -->
+  <figure id="S3n">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$0.00</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="empty"><div class="eic"><svg><use href="#plus"/></svg></div><h3>Add money to start</h3><p>From $1. You pay only for the requests you send. Withdraw unspent money any time.</p><div class="btn">Top up</div></div></div>
+      <div class="input"><div class="ph typed">Write a short poem about the sea</div><div class="bar"><div class="clip"><svg><use href="#clip"/></svg></div><div class="tap"><i class="coin usdt faded" role="img" aria-label="USDT, no channel yet"></i></div><div class="pill grow">DeepSeek V3 ▾</div><div class="send off"><svg><use href="#arrow"/></svg></div></div></div>
+      <div class="foot">≈ <b>$0.004</b> · your balance $0.00<br>AI models can make mistakes. Verify important information.</div>
+    </div>
+    <figcaption><b>S3n Connected, no money yet.</b> Typing and attachments work, Send is locked. One clear next step → S5e.</figcaption>
+  </figure>
+
+  <!-- S3a -->
+  <figure id="S3a">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="hero"><div class="orbit"><b>krimonai<span>.ton</span></b></div><p>Ask anything, or start with one of these.</p></div></div>
+      <div class="chips"><div class="chip">What is krimonai.ton?</div><div class="chip">Explain a contract</div><div class="chip">Write code</div><div class="chip">Draw a picture</div><div class="chip">Translate to Chinese</div></div>
+      <div class="input"><div class="ph">Type a message…</div><div class="bar"><div class="clip"><svg><use href="#clip"/></svg></div><div class="tap"><i class="coin usdt" role="img" aria-label="USDT"></i></div><div class="pill grow">DeepSeek V3 ▾</div><div class="send"><svg><use href="#arrow"/></svg></div></div></div>
+      <div class="foot">≈ <b>$0.004</b> · $0.02 at most · your balance $5.84 <i class="gold">●</i><br>AI models can make mistakes. Verify important information.</div>
+    </div>
+    <figcaption><b>S3a New chat.</b> Prepared prompts as chips; they vanish when the user types. Also the first screen after login when the wallet already has money in a channel.</figcaption>
+  </figure>
+
+  <!-- S3 -->
+  <figure id="S3">
+    <div class="phone">
+      <div class="top">
+        <div class="logo">krimonai<span>.ton</span></div>
+        <div class="ic">EN</div>
+        <div class="pill money">$5.84</div>
+        <div class="pill">alex.ton</div>
+      </div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid">
+        <div class="msg me">A sunset over a TON-blue sea, poster style</div>
+        <div class="media" style="--mh:98px"></div>
+        <div class="mact"><span><svg><use href="#down"/></svg>Download</span></div>
+        <div class="receipt"><i class="coin usdt" role="img" aria-label="USDT"></i>1 image · $0.004 · receipt ›</div>
+        <div class="msg me">Now explain payment channels in two lines</div>
+        <div class="msg ai">You lock money once in your own contract. Each request takes only its price; you can withdraw the rest any time.</div>
+      </div>
+      <div class="input"><div class="ph">Type a message…</div><div class="bar"><div class="clip"><svg><use href="#clip"/></svg></div><div class="tap"><i class="coin usdt" role="img" aria-label="USDT"></i></div><div class="pill grow">DeepSeek V3 ▾</div><div class="send"><svg><use href="#arrow"/></svg></div></div></div>
+      <div class="foot">≈ <b>$0.004</b> · $0.02 at most · your balance $5.84 <i class="gold">●</i><br>AI models can make mistakes. Verify important information.</div>
+    </div>
+    <figcaption><b>S3 Connected.</b> Top bar: language, balance, domain (theme moved to Profile). Input: Telegram-style clip → system picker; coin button = paying channel, tap to switch; Send. Generated media get Download. Coin button is 22 px inside a 34 px tap area: Send 34 : icons 21 ≈ 1.62.</figcaption>
+  </figure>
+
+  <!-- S3f -->
+  <figure id="S3f">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="msg me">Explain payment channels in two lines</div><div class="msg ai">You lock money once in your own contract. Each request takes<i class="caret"></i></div></div>
+      <div class="input"><div class="ph">Type a message…</div><div class="bar"><div class="clip"><svg><use href="#clip"/></svg></div><div class="tap"><i class="coin usdt" role="img" aria-label="USDT"></i></div><div class="pill grow">DeepSeek V3 ▾</div><div class="send"><svg><use href="#stop"/></svg></div></div></div>
+      <div class="foot">Stop any time: you pay only for what you received. <i class="gold">●</i><br>AI models can make mistakes. Verify important information.</div>
+    </div>
+    <figcaption><b>S3f Answer is being written.</b> Send turns into Stop. <i class="gold">●</i> After Stop the user pays only for the tokens received, the same rule as for a cut stream.</figcaption>
+  </figure>
+
+  <!-- S3e -->
+  <figure id="S3e">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="hero"><div class="orbit"><b>krimonai<span>.ton</span></b></div></div></div>
+      <div class="snack low">DeepSeek V3 cannot read pictures.<b class="lnk">Use Llama 4</b></div>
+      <div class="chips"><div class="chip">Describe</div><div class="chip">Extract text</div></div>
+      <div class="input"><div class="att"><i class="thumb"></i><span>contract-page.jpg<small>1.2 MB</small></span><span class="rm"><svg><use href="#x"/></svg></span></div><div class="ph">Add a question…</div><div class="bar"><div class="clip"><svg><use href="#clip"/></svg></div><div class="tap"><i class="coin usdt" role="img" aria-label="USDT"></i></div><div class="pill grow">DeepSeek V3 ▾</div><div class="send off"><svg><use href="#arrow"/></svg></div></div></div>
+      <div class="foot">Choose a model that reads pictures to send.<br>AI models can make mistakes. Verify important information.</div>
+    </div>
+    <figcaption><b>S3e Attachment.</b> The photo sits in the input with its own chips. <i class="gold">●</i> If the current model cannot read pictures, the site offers one that can.</figcaption>
+  </figure>
+
+  <!-- S3j -->
+  <figure id="S3j">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="msg me">Waves at night, 5 seconds</div><div class="media vid"><span class="play"><svg><use href="#play"/></svg></span></div><div class="mact"><span><svg><use href="#down"/></svg>Download</span></div><div class="receipt"><i class="coin usdt" role="img" aria-label="USDT"></i>5 s video · $0.30 · receipt ›</div><div class="msg me">Read this poem aloud</div><div class="audio"><span class="play"><svg><use href="#play"/></svg></span><i class="track"></i><small>0:42</small></div><div class="mact"><span><svg><use href="#down"/></svg>Download</span></div><div class="making"><div class="spin"></div><span>Making a video…<small>Usually 1–2 minutes. You can leave this chat.</small></span></div></div>
+      <div class="input"><div class="ph">Type a message…</div><div class="bar"><div class="clip"><svg><use href="#clip"/></svg></div><div class="tap"><i class="coin usdt" role="img" aria-label="USDT"></i></div><div class="pill grow">Wan 2.2 ▾</div><div class="send"><svg><use href="#arrow"/></svg></div></div></div>
+      <div class="foot">≈ <b>$0.30</b> for 5 seconds<br>AI models can make mistakes. Verify important information.</div>
+    </div>
+    <figcaption><b>S3j Video and audio.</b> Progress while it is made, then a player and one Download button. The price is known before sending.</figcaption>
+  </figure>
+
+  <!-- S3c -->
+  <figure id="S3c">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="msg me">Explain payment channels in two lines</div></div>
+      <div class="dim"></div>
+      <div class="picker">
+        <div class="grab"></div>
+        <h3>Choose a model</h3>
+        <div class="search">Search models</div>
+        <div class="chips" style="padding:0 0 2px"><div class="chip on">All</div><div class="chip">Text</div><div class="chip">Image</div><div class="chip">Video</div><div class="chip">Audio</div></div>
+        <div class="sec">Recent</div>
+        <div class="list">
+          <div class="li mrow"><span class="check">✓</span><span class="t"><b>DeepSeek V3</b><span class="caps2"><i>TEXT</i><i>CODE</i></span><small>Fast, good at code · 128K</small></span><span class="v">≈ $0.004<br>per message</span></div>
+          <div class="li mrow"><span class="check"></span><span class="t"><b>FLUX.1 schnell</b><span class="caps2"><i>IMAGE</i></span><small>Pictures from text</small></span><span class="v">$0.004<br>per image</span></div>
+        </div>
+        <div class="sec">All models</div>
+        <div class="list">
+          <div class="li mrow"><span class="check"></span><span class="t"><b>Qwen3 235B</b><span class="caps2"><i>TEXT</i><i>REASON</i></span><small>Thinks step by step · 128K</small></span><span class="v">≈ $0.003<br>per message</span></div>
+          <div class="li mrow"><span class="check"></span><span class="t"><b>Llama 4 Maverick</b><span class="caps2"><i>TEXT</i><i>PHOTO IN</i></span><small>Reads images · 1M</small></span><span class="v">≈ $0.003<br>per message</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>S3c Model picker.</b> Tap the model name in the input → sheet from below. Search, type filters, Recent first, a check on the current model. Price as "≈ per message" (typical length), the exact per-token price in the model card (long press or ⓘ). Choice applies to this chat; a new chat starts with the last used model.</figcaption>
+  </figure>
+
+  <!-- S3d -->
+  <figure id="S3d">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="mhead"><div class="mlogo">DS</div><div><h3>DeepSeek V3</h3><small>by DeepSeek · open model</small></div></div>
+        <div><span class="caps2" style="margin:0"><i>TEXT</i><i>CODE</i><i>RU · EN · ZH</i></span></div>
+        <ul class="good">
+          <li><b>Good at:</b> code, explanations, long documents.</li>
+          <li><b>Not for:</b> pictures (no image input).</li>
+        </ul>
+        <div class="kv">
+          <div>Input<b>$0.31</b>per 1M tokens</div>
+          <div>Output<b>$1.25</b>per 1M tokens</div>
+          <div>Typical message<b>≈ $0.004</b>500 words answer</div>
+          <div>Context<b>128K</b>≈ 300 pages</div>
+        </div>
+        <div class="list"><div class="li"><span class="t">Model ID for the API<small class="code">kai-deepseek-v3</small></span><span class="copy">Copy</span></div></div>
+        <div class="btn">Start chat with this model</div>
+      </div>
+    </div>
+    <figcaption><b>S3d Model card.</b> From ⓘ or a long press in the picker (S3c), or a tap on S2. Who made the model (not where we buy it), tags, good at / not for, our USD prices, typical message, context in pages, API model ID with Copy. Guest: the button reads "Connect wallet to start".</figcaption>
+  </figure>
+
+  <!-- S3b -->
+  <figure id="S3b">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$4.20</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid">
+        <div class="card" style="margin-top:6px">
+          <h4>Attach</h4>
+          <div class="sub" style="margin:0">Tap opens the system picker: iOS photo library / camera / files, Android chooser, macOS / Windows / Linux file dialog.</div>
+        </div>
+      </div>
+      <div class="snack"><i class="coin usdt" role="img" aria-label="USDT"></i>Paying with USDT now: GRAM channel is low.</div>
+      <div class="input"><div class="ph">Write a long story about…</div><div class="bar"><div class="clip"><svg><use href="#clip"/></svg></div><div class="tap"><i class="coin usdt" role="img" aria-label="USDT"></i></div><div class="pill grow">Qwen3 235B ▾</div><div class="send"><svg><use href="#arrow"/></svg></div></div></div>
+      <div class="foot">≈ <b>$0.02</b> · max $0.09</div>
+    </div>
+    <figcaption><b>S3b Auto switch.</b> GRAM channel cannot cover the estimate → USDT takes over with a snackbar. Neither covers it → Send locked, "Top up GRAM or USDT". Send is an arrow up (Denis, 2026-12-18).</figcaption>
+  </figure>
+
+  <!-- S3g -->
+  <figure id="S3g">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$0.12</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="msg me">Explain payment channels in two lines</div><div class="msg ai">You lock money once in your own contract. Each request takes only its price; you can withdraw the rest any time.</div><div class="receipt"><i class="coin usdt" role="img" aria-label="USDT"></i>412 tokens · $0.0004 · receipt ›</div></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Not enough for this request</h3><div class="sub">About $0.30 needed.</div><div class="list"><div class="li"><i class="coin usdt" role="img" aria-label="USDT"></i><span class="t">USDT<small>0.12 USDT</small></span><span class="v">$0.12</span></div><div class="li"><i class="coin gram" role="img" aria-label="GRAM"></i><span class="t">GRAM<small>0.00 GRAM</small></span><span class="v">$0.00</span></div></div><div class="btn">Top up USDT</div><div class="btn gray">Top up GRAM</div><div class="sub center"><a class="lnk">Choose a cheaper model</a> <i class="gold">●</i></div></div>
+    </div>
+    <figcaption><b>S3g Both channels are short.</b> Send opens this instead of a request. Amounts are the same as in the API error text (section 7).</figcaption>
+  </figure>
+
+  <!-- S3h -->
+  <figure id="S3h">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="msg me">Explain payment channels in two lines</div><div class="msg ai">You lock money once in your own contract. Each request takes only its price; you can withdraw the rest any time.</div><div class="receipt"><i class="coin usdt" role="img" aria-label="USDT"></i>412 tokens · $0.0004 · receipt ›</div></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Receipt</h3><div class="big">$0.0004</div><div class="list"><div class="li"><span class="t">Model</span><span class="v">DeepSeek V3</span></div><div class="li"><span class="t">Your message<small>118 tokens</small></span><span class="v">$0.00004</span></div><div class="li"><span class="t">Answer<small>294 tokens</small></span><span class="v">$0.00037</span></div><div class="li"><span class="t">Paid from</span><span class="v">USDT channel</span></div><div class="li"><span class="t">Time</span><span class="v">Dec 19, 14:32</span></div><div class="li"><span class="t">On-chain<small>Settled together with other requests</small></span><span class="v">Not yet</span></div></div><div class="sub">Prices include our service fee. When the payment is settled, a link to the transaction appears here.</div></div>
+    </div>
+    <figcaption><b>S3h Receipt.</b> From "receipt ›" under an answer. Requests are paid off-chain and settled on-chain about once per $1, so a fresh receipt has no transaction link yet.</figcaption>
+  </figure>
+
+  <!-- S3i -->
+  <figure id="S3i">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="msg ai">A payment channel is a contract where you</div><div class="fail"><b>Answer interrupted.</b> You paid only for the part you received: $0.0002.<br><span class="copy">Retry</span></div><div class="msg me">And in Chinese?</div><div class="fail"><b>Qwen3 235B does not answer now.</b> Nothing was charged.<br><span class="copy">Retry</span><span class="copy">Other model</span></div><div class="fail"><b>This request breaks our content rules.</b> Nothing was generated. <a class="lnk">See the rules</a></div></div>
+      <div class="input"><div class="ph">Type a message…</div><div class="bar"><div class="clip"><svg><use href="#clip"/></svg></div><div class="tap"><i class="coin usdt" role="img" aria-label="USDT"></i></div><div class="pill grow">DeepSeek V3 ▾</div><div class="send"><svg><use href="#arrow"/></svg></div></div></div>
+      <div class="foot">≈ <b>$0.004</b> · $0.02 at most · your balance $5.84 <i class="gold">●</i><br>AI models can make mistakes. Verify important information.</div>
+    </div>
+    <figcaption><b>S3i When a request fails.</b> Cut answer: the received part stays, Retry. Model down: nothing charged. <i class="gold">●</i> Refused by content rules: an input check only.</figcaption>
+  </figure>
+
+</div>
+<h2 class="part">3. Chats</h2>
+<div class="row">
+
+  <!-- S4 -->
+  <figure id="S4">
+    <div class="phone">
+      <div class="top">
+        <div class="logo">krimonai<span>.ton</span></div>
+        <div class="ic">EN</div>
+        <div class="pill money">$5.84</div><div class="pill">alex.ton</div>
+      </div>
+      <div class="tabs2"><div>New chat</div><div class="on">Chats</div></div>
+      <div class="mid">
+        <div class="list">
+          <div class="li"><span class="t">Sunset poster<small>today · image</small></span><span class="more">⋯</span></div>
+          <div class="li"><span class="t">Payment channels explained<small>today · DeepSeek V3</small></span><span class="more">⋯</span></div>
+          <div class="li"><span class="t">Translate contract to Chinese<small>Dec 16</small></span><span class="more">⋯</span></div>
+          <div class="li"><span class="t">Rust axum streaming question<small>Dec 15</small></span><span class="more">⋯</span></div>
+          <div class="li"><span class="t">Trip plan, Georgia<small>Dec 12</small></span><span class="more">⋯</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>S4 Chats.</b> Same list after reconnecting, on any device. ⋯ → S4c. Empty list → S4b.</figcaption>
+  </figure>
+
+  <!-- S4b -->
+  <figure id="S4b">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.00</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div class="on">Chats</div></div>
+      <div class="mid"><div class="empty">
+        <div class="eic"><svg><use href="#bubble"/></svg></div>
+        <h3>No chats yet</h3>
+        <p>Your chats will appear here. They follow your wallet: connect it on any device and they are back.</p>
+        <div class="btn">Start a new chat</div>
+      </div></div>
+    </div>
+    <figcaption><b>S4b Chats, empty.</b> First visit after login, or after "Delete all my chats". One line on what will be here, one button. The same placeholder idea for an empty search: "Nothing found".</figcaption>
+  </figure>
+
+  <!-- S4c -->
+  <figure id="S4c">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div class="on">Chats</div></div>
+      <div class="mid"><div class="list"><div class="li"><span class="t">Sunset poster<small>today · image</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Payment channels explained<small>today · DeepSeek V3</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Translate contract to Chinese<small>Dec 16</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Rust axum streaming question<small>Dec 15</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Trip plan, Georgia<small>Dec 12</small></span><span class="more">⋯</span></div></div><div class="menu chatmenu"><div>Rename</div><div class="danger">Delete</div></div></div>
+    </div>
+    <figcaption><b>S4c Chat menu.</b> ⋯ on a chat: Rename, Delete.</figcaption>
+  </figure>
+
+  <!-- S4r -->
+  <figure id="S4r">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div class="on">Chats</div></div>
+      <div class="mid"><div class="list"><div class="li"><span class="t">Sunset poster<small>today · image</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Payment channels explained<small>today · DeepSeek V3</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Translate contract to Chinese<small>Dec 16</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Rust axum streaming question<small>Dec 15</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Trip plan, Georgia<small>Dec 12</small></span><span class="more">⋯</span></div></div></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Rename chat</h3><div class="custom">Payment channels explained<small>26 / 60</small></div><div class="btn">Save</div><div class="btn gray">Cancel</div></div>
+    </div>
+    <figcaption><b>S4r Rename.</b> Up to 60 characters, with a counter. The field stops at the limit; an empty name cannot be saved.</figcaption>
+  </figure>
+
+  <!-- S4d -->
+  <figure id="S4d">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div class="on">Chats</div></div>
+      <div class="mid"><div class="list"><div class="li"><span class="t">Sunset poster<small>today · image</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Payment channels explained<small>today · DeepSeek V3</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Translate contract to Chinese<small>Dec 16</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Rust axum streaming question<small>Dec 15</small></span><span class="more">⋯</span></div><div class="li"><span class="t">Trip plan, Georgia<small>Dec 12</small></span><span class="more">⋯</span></div></div></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Delete this chat?</h3><div class="sub">"Payment channels explained" and its files will be deleted on all your devices. This cannot be undone.</div><div class="btn red">Delete</div><div class="btn gray">Cancel</div></div>
+    </div>
+    <figcaption><b>S4d Delete one chat.</b> Pictures and videos of the chat go with it, so the text says so.</figcaption>
+  </figure>
+
+  <!-- S4e -->
+  <figure id="S4e">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div class="on">Chats</div></div>
+      <div class="mid"><div class="search typed">solidity</div><div class="empty"><div class="eic"><svg><use href="#search"/></svg></div><h3>Nothing found</h3><p>No chat matches "solidity".</p></div></div>
+    </div>
+    <figcaption><b>S4e Search, nothing found.</b> <i class="gold">●</i> Search appears in Chats when there are more than a few chats.</figcaption>
+  </figure>
+
+</div>
+<h2 class="part">4. Balance</h2>
+<div class="row">
+
+  <!-- S5e -->
+  <figure id="S5e">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$0.00</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>Balance</h3><div class="big">$0.00</div><div class="sub">Choose a coin and an amount. You can add the other coin later.</div><div class="seg2"><div class="on">USDT</div><div>GRAM</div></div><div class="seg"><div>$1</div><div>$5</div><div class="on">$10</div><div>$20</div><div>$50</div><div>Custom</div></div><div class="sub" style="margin-bottom:0">Network fee ≈ 0.004 GRAM. USDT needs a little GRAM for gas.</div><div class="btn">Add 10 USDT</div><div class="note"><b>Real pay-as-you-go.</b> Your money stays in your own channel contract, not with us. Each request takes only its price: the model, network costs and our fee. Withdraw unspent money any time.</div></div>
+    </div>
+    <figcaption><b>S5e First top up.</b> No channel yet: the same form opens one. Both coins are offered, the user pays once in the wallet → S9.</figcaption>
+  </figure>
+
+  <!-- S9 -->
+  <figure id="S9">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$0.00</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet">
+        <div class="wait">
+          <div class="spin"></div>
+          <h3>Confirm in Tonkeeper</h3>
+          <div class="sub">Top up $10 USDT · network fee ≈ 0.004 GRAM</div>
+          <div class="note" style="text-align:left"><b>After confirming, come back to Telegram.</b> Tonkeeper does not return here by itself.</div>
+          <div class="btn gray" style="width:100%">Open Tonkeeper again</div>
+          <div class="sub" style="margin-top:14px">This window closes by itself when the wallet answers.</div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>S9 Wallet confirmation.</b> Not a page: a sheet over Balance. It appears after Top up, Open channel, Start the return or Get my money, while the wallet app asks to confirm. Return to wallet needs no wallet confirmation. Then: confirmed → S5f; rejected or timed out → S9b.</figcaption>
+  </figure>
+
+  <!-- S9b -->
+  <figure id="S9b">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$0.00</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><div class="wait"><div class="eic bad"><svg><use href="#x"/></svg></div><h3>Not confirmed</h3><div class="sub">Nothing was sent. Your money did not move.</div><div class="btn">Try again</div><div class="btn gray">Back to Balance</div></div></div>
+    </div>
+    <figcaption><b>S9b Not confirmed.</b> The wallet said no, or nothing came back in 5 minutes. <i class="gold">●</i> One screen for both: the result for the user is the same.</figcaption>
+  </figure>
+
+  <!-- S5g -->
+  <figure id="S5g">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$0.00</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>Balance</h3><div class="big">$0.00</div><div class="seg2"><div class="on">USDT</div><div>GRAM</div></div><div class="seg"><div>$1</div><div>$5</div><div class="on">$10</div><div>$20</div><div>$50</div><div>Custom</div></div><div class="sub" style="margin-bottom:0">Network fee ≈ 0.004 GRAM. USDT needs a little GRAM for gas.</div><div class="fail"><b>Your wallet has no GRAM.</b> The network fee for USDT is paid in GRAM, about 0.05 is enough.</div><div class="btn off">Add 10 USDT</div><div class="btn gray">Pay with GRAM instead</div><div class="sub" style="margin-top:10px">Or send a little GRAM to your wallet and come back.</div></div>
+    </div>
+    <figcaption><b>S5g No GRAM for the network fee.</b> Checked before the wallet opens, so the user does not meet a failed transaction.</figcaption>
+  </figure>
+
+  <!-- S5f -->
+  <figure id="S5f">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$0.00</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>Balance</h3><div class="big">$0.00 <small>+ $10.00 on the way</small></div><div class="list"><div class="li"><i class="coin usdt" role="img" aria-label="USDT"></i><span class="t">USDT<small>Opening… usually under a minute</small></span><span class="v">+ $10.00</span><div class="spin sm"></div></div></div><div class="sub"><a class="lnk">See the transaction</a></div><div class="note">You can close this page. The money will be here when you come back.</div></div>
+    </div>
+    <figcaption><b>S5f Waiting for the network.</b> After the wallet confirmed. Send stays locked until the gateway sees the money, if no other channel can pay.</figcaption>
+  </figure>
+
+  <!-- S5 -->
+  <figure id="S5">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet">
+        <h3>Balance</h3>
+        <div class="big">$5.84 <small>in 2 channels</small></div>
+        <div class="list">
+          <div class="li active"><i class="coin usdt" role="img" aria-label="USDT"></i><span class="t">USDT<span class="tag">PAYS FOR AI</span><small>4.20 USDT</small></span><span class="v">$4.20</span><span class="more">⋯</span></div>
+          <div class="li"><i class="coin gram" role="img" aria-label="GRAM"></i><span class="t">GRAM<small>0.52 GRAM</small></span><span class="v">$1.64</span><span class="more">⋯</span></div>
+        </div>
+        <div class="sub" style="margin:0">Tap a channel to pay with it. ⋯ → Top up · Return to wallet.</div>
+        <div class="sub" style="margin:12px 0 0">Top up or open a channel</div>
+        <div class="seg2"><div class="on">USDT</div><div>GRAM</div></div>
+        <div class="seg"><div>$1</div><div>$5</div><div>$10</div><div>$20</div><div>$50</div><div class="on">Custom</div></div>
+        <div class="custom">12.50 USDT <small>≈ $12.50 · $1–100</small></div>
+        <div class="sub" style="margin-bottom:0">Network fee ≈ 0.004 GRAM. USDT needs a little GRAM for gas.</div>
+        <div class="btn">Top up 12.50 USDT</div>
+        <div class="note"><b>Real pay-as-you-go.</b> Your money stays in your own channel contract, not with us. Each request takes only its price: the model, network costs and our fee. Withdraw unspent money any time.</div>
+      </div>
+    </div>
+    <figcaption><b>S5 Balance.</b> Official coin icons, active channel marked. Custom amount in the asset, 2 decimals, $1–100. Top up adds money; Return to wallet returns the whole rest and closes the channel: two different actions, both here. The sheet scrolls.</figcaption>
+  </figure>
+
+  <!-- S5b -->
+  <figure id="S5b">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet">
+        <h3>Balance</h3>
+        <div class="big">$5.84 <small>in 2 channels</small></div>
+        <div class="list">
+          <div class="li active"><i class="coin usdt" role="img" aria-label="USDT"></i><span class="t">USDT<span class="tag">PAYS FOR AI</span><small>4.20 USDT</small></span><span class="v">$4.20</span><span class="more">⋯</span></div>
+          <div class="li"><i class="coin gram" role="img" aria-label="GRAM"></i><span class="t">GRAM<small>0.52 GRAM</small></span><span class="v">$1.64</span><span class="more">⋯</span></div>
+        </div>
+        <div class="menu"><div>Top up</div><div class="on">Return to wallet</div><div>Return without the service</div></div>
+      </div>
+    </div>
+    <figcaption><b>S5b Channel menu.</b> ⋯ on a channel: Top up, Return to wallet (normal, instant, gas on us), and the small grey "Return without the service" → S11.</figcaption>
+  </figure>
+
+  <!-- S5c -->
+  <figure id="S5c">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>Balance</h3><div class="big">$5.84 <small>in 2 channels</small></div><div class="list"><div class="li active"><i class="coin usdt" role="img" aria-label="USDT"></i><span class="t">USDT<span class="tag">PAYS FOR AI</span><small>4.20 USDT</small></span><span class="v">$4.20</span><span class="more">⋯</span></div><div class="li"><i class="coin gram" role="img" aria-label="GRAM"></i><span class="t">GRAM<small>0.52 GRAM</small></span><span class="v">$1.64</span><span class="more">⋯</span></div></div></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Return unspent USDT?</h3><div class="big">4.20 USDT</div><div class="sub">The whole rest returns to your wallet at once. No fee. The channel closes; you can open a new one any time.</div><div class="btn">Return to wallet</div><div class="btn gray">Cancel</div></div>
+    </div>
+    <figcaption><b>S5c Return to wallet, confirm.</b> Asked once on the site. No wallet confirmation and no fee: our gateway sends it.</figcaption>
+  </figure>
+
+  <!-- S5d -->
+  <figure id="S5d">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$1.64</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>Balance</h3><div class="big">$1.64 <small>in 1 channel</small></div><div class="list"><div class="li active"><i class="coin gram" role="img" aria-label="GRAM"></i><span class="t">GRAM<span class="tag">PAYS FOR AI</span><small>0.52 GRAM</small></span><span class="v">$1.64</span><span class="more">⋯</span></div></div><div class="ok"><svg><use href="#check"/></svg><span><b>4.20 USDT returned to your wallet.</b><br><a class="lnk">See the transaction</a></span></div><div class="sub" style="margin:12px 0 0">Top up or open a channel</div><div class="seg2"><div class="on">USDT</div><div>GRAM</div></div><div class="seg"><div>$1</div><div>$5</div><div class="on">$10</div><div>$20</div><div>$50</div><div>Custom</div></div><div class="sub" style="margin-bottom:0">Network fee ≈ 0.004 GRAM. USDT needs a little GRAM for gas.</div><div class="btn">Add 10 USDT</div></div>
+    </div>
+    <figcaption><b>S5d Withdrawn.</b> The row is gone, the other channel pays from now on. If this does not finish within a few minutes → banner S10.</figcaption>
+  </figure>
+
+</div>
+<h2 class="part">5. When something is down</h2>
+<div class="row">
+
+  <!-- S10 -->
+  <figure id="S10">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="banner"><b>Service unreachable.</b> Your money is safe in your channel contract. If this lasts, withdraw without the service: you can take the rest after 24 h.<br><span class="bbtn">Return without the service</span></div>
+      <div class="mid">
+        <div class="msg me">Now explain payment channels in two lines</div>
+        <div class="msg ai" style="color:var(--muted)">No answer: the service did not respond. Nothing was charged.</div>
+      </div>
+      <div class="input locked"><div class="ph">Type a message…</div><div class="bar"><div class="clip"><svg><use href="#clip"/></svg></div><div class="tap"><i class="coin usdt" role="img" aria-label="USDT"></i></div><div class="pill grow">DeepSeek V3 ▾</div><div class="send off"><svg><use href="#arrow"/></svg></div></div></div>
+      <div class="foot">Balance is read straight from the contract.</div>
+    </div>
+    <figcaption><b>S10 Service unreachable.</b> Shown when the site cannot reach the gateway, or Return to wallet did not finish within a few minutes. The site is static in TON Storage, so this works while our server is down. Button → S11.</figcaption>
+  </figure>
+
+  <!-- S10b -->
+  <figure id="S10b">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="banner calm"><b>You are offline.</b> Messages will work again when the connection is back.</div>
+      <div class="mid"><div class="msg me">Explain payment channels in two lines</div><div class="msg ai">You lock money once in your own contract. Each request takes only its price; you can withdraw the rest any time.</div><div class="receipt"><i class="coin usdt" role="img" aria-label="USDT"></i>412 tokens · $0.0004 · receipt ›</div></div>
+      <div class="input"><div class="ph">Type a message…</div><div class="bar"><div class="clip"><svg><use href="#clip"/></svg></div><div class="tap"><i class="coin usdt" role="img" aria-label="USDT"></i></div><div class="pill grow">DeepSeek V3 ▾</div><div class="send off"><svg><use href="#arrow"/></svg></div></div></div>
+      <div class="foot">Balance as of 14:32.<br>AI models can make mistakes. Verify important information.</div>
+    </div>
+    <figcaption><b>S10b No internet.</b> <i class="gold">●</i> Different from S10: the problem is on the user's side, so no word about withdrawing. Chats already loaded stay readable.</figcaption>
+  </figure>
+
+  <!-- S11 -->
+  <figure id="S11">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet">
+        <h3>Return without the service</h3>
+        <div class="list"><div class="li"><i class="coin usdt" role="img" aria-label="USDT"></i><span class="t">USDT<small>4.20 USDT</small></span><span class="v">$4.20</span></div></div>
+        <div class="sub">Use this only if the normal Return to wallet does not work. It does not need our server.</div>
+        <ol class="steps">
+          <li><b>Confirm in your wallet.</b> The channel stops taking top ups. Network fees for all steps ≈ 0.005 GRAM, paid by you.</li>
+          <li><b>Wait 24 hours.</b> The service may collect payment for requests already answered; nothing else.</li>
+          <li><b>Press Get my money</b> and confirm once more. The rest comes to your wallet.</li>
+          <li><b>USDT only:</b> about 0.05 GRAM of network reserve comes back later, after 24 h more.</li>
+        </ol>
+        <div class="btn warn">Start the return</div>
+        <div class="btn gray">Try Return to wallet again</div>
+      </div>
+    </div>
+    <figcaption><b>S11 Forced close.</b> Reached from the banner or, in normal use, from the channel's ⋯ → small "Return without the service" (S5b). Then the wallet sheet (S9).</figcaption>
+  </figure>
+
+  <!-- S12 -->
+  <figure id="S12">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet">
+        <h3>Balance</h3>
+        <div class="big">$5.84 <small>in 2 channels</small></div>
+        <div class="list">
+          <div class="li closing"><i class="coin usdt" role="img" aria-label="USDT"></i><span class="t">USDT<span class="tag warn">WITHDRAWING</span><small>Ready in 23 h 41 min</small></span><span class="v">$4.20</span></div>
+          <div class="li active"><i class="coin gram" role="img" aria-label="GRAM"></i><span class="t">GRAM<span class="tag">PAYS FOR AI</span><small>0.52 GRAM</small></span><span class="v">$1.64</span><span class="more">⋯</span></div>
+        </div>
+        <div class="btn off">Get my money · in 23 h 41 min</div>
+        <div class="sub" style="margin-top:8px">After 24 h this button turns on. One more confirmation in your wallet, then the rest arrives.</div>
+        <div class="note"><b>The other channel keeps working.</b> Requests are paid from GRAM now. The USDT channel cannot be topped up meanwhile.</div>
+      </div>
+    </div>
+    <figcaption><b>S12 Forced close in progress.</b> Countdown on the row, Get my money disabled until 24 h pass, then active. The channel never finishes by itself, and our gateway does not finish it early (Denis).</figcaption>
+  </figure>
+
+  <!-- S12b -->
+  <figure id="S12b">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>Balance</h3><div class="big">$5.84 <small>in 2 channels</small></div><div class="list"><div class="li closing"><i class="coin usdt" role="img" aria-label="USDT"></i><span class="t">USDT<span class="tag warn">WITHDRAWING</span><small>Ready</small></span><span class="v">$4.20</span></div><div class="li active"><i class="coin gram" role="img" aria-label="GRAM"></i><span class="t">GRAM<span class="tag">PAYS FOR AI</span><small>0.52 GRAM</small></span><span class="v">$1.64</span><span class="more">⋯</span></div></div><div class="btn">Get my money · 4.20 USDT</div><div class="sub" style="margin-top:8px">One confirmation in your wallet. It shows 0.2 GRAM for the network; almost all of it comes back.</div></div>
+    </div>
+    <figcaption><b>S12b 24 hours passed.</b> Get my money is active. One more wallet confirmation (S9). Then: a GRAM channel → everything is back, as in S5d; a USDT channel → S12c.</figcaption>
+  </figure>
+
+  <!-- S12c -->
+  <figure id="S12c">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$1.64</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>Balance</h3><div class="big">$1.64 <small>in 1 channel</small></div><div class="list"><div class="li active"><i class="coin gram" role="img" aria-label="GRAM"></i><span class="t">GRAM<span class="tag">PAYS FOR AI</span><small>0.52 GRAM</small></span><span class="v">$1.64</span><span class="more">⋯</span></div><div class="li closing"><i class="coin gram" role="img" aria-label="GRAM"></i><span class="t">Network reserve<small>Ready in 23 h 58 min</small></span><span class="v">≈ 0.05 GRAM</span></div></div><div class="ok"><svg><use href="#check"/></svg><span><b>4.20 USDT returned to your wallet.</b><br><a class="lnk">See the transaction</a></span></div><div class="btn off">Take it back · in 23 h 58 min</div><div class="sub" style="margin-top:8px">The USDT channel kept a little GRAM for network fees. It is yours too.</div><div class="note"><b>You may not need to do anything.</b> If the service comes back sooner, it returns the reserve to your wallet by itself. You can already open a new USDT channel.</div></div>
+    </div>
+    <figcaption><b>S12c USDT is back, the reserve waits.</b> <i class="gold">●</i> Only after a forced USDT withdrawal; a GRAM channel returns everything at once (S5d). The reserve is not part of the balance: it cannot pay for requests. Contract: CLOSED, <code>DestroyClosed</code> by the owner 24 h after Get my money, by our gateway at once.</figcaption>
+  </figure>
+
+  <!-- S12d -->
+  <figure id="S12d">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$1.64</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>Balance</h3><div class="big">$1.64 <small>in 1 channel</small></div><div class="list"><div class="li active"><i class="coin gram" role="img" aria-label="GRAM"></i><span class="t">GRAM<span class="tag">PAYS FOR AI</span><small>0.52 GRAM</small></span><span class="v">$1.64</span><span class="more">⋯</span></div><div class="li closing"><i class="coin gram" role="img" aria-label="GRAM"></i><span class="t">Network reserve<small>Ready</small></span><span class="v">≈ 0.05 GRAM</span></div></div><div class="btn">Take back ≈ 0.05 GRAM</div><div class="sub" style="margin-top:8px">One confirmation in your wallet. It shows 0.02 GRAM for the network; almost all of it comes back with the reserve.</div><div class="note">No hurry: the reserve stays yours. Storing the channel costs about 0.003 GRAM a year out of it.</div></div>
+    </div>
+    <figcaption><b>S12d Take back the reserve.</b> <i class="gold">●</i> The third and last step. Wallet sheet (S9), then the row disappears and the line "0.05 GRAM returned to your wallet" shows as in S5d. If our gateway was faster, the same line shows without a tap.</figcaption>
+  </figure>
+
+</div>
+<h2 class="part">6. Profile, referrals, API, documents</h2>
+<div class="row">
+
+  <!-- S6 -->
+  <figure id="S6">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill" style="border-color:var(--accent)">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet">
+        <h3>alex.ton</h3>
+        <div class="sub code">UQ…a1b2c3</div>
+        <div class="list">
+          <div class="li"><span class="t">Balance<small>USDT · GRAM</small></span><span class="v">$5.84</span><span class="chev"></span></div>
+          <div class="li"><span class="t">Referral programme<small>Earn 2% from friends' payments</small></span><span class="chev"></span></div>
+          <div class="li"><span class="t">API<small>For Dictator and other agents</small></span><span class="chev"></span></div>
+        </div>
+        <div class="sub" style="margin:12px 0 0">Theme</div>
+        <div class="seg2 three"><div class="on">System</div><div>Light</div><div>Dark</div></div>
+        <div class="list"><div class="li"><span class="t">Language</span><span class="v">English</span><span class="chev"></span></div><div class="li"><span class="t">Delete all my chats</span><span class="chev"></span></div></div>
+        <div class="btn red">Log out</div>
+        <div class="social"><div class="ic tg"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRsb2dvLWEiIHgxPSI1MCUiIHgyPSI1MCUiIHkxPSIwJSIgeTI9Ijk5LjI1OCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMkFBQkVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzIyOUVEOSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjY0IiBmaWxsPSJ1cmwoI3Rsb2dvLWEpIiBmaWxsLXJ1bGU9Im5vbnplcm8iLz4KICAgIDxwYXRoIGZpbGw9IiNGRkYiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTI4Ljk3MDAzNzYsNjMuMzI0NDI0OCBDNDcuNjI3MzM3Myw1NS4xOTU3MzU3IDYwLjA2ODQ1OTQsNDkuODM2ODA2MyA2Ni4yOTM0MDM2LDQ3LjI0NzYzNjYgQzg0LjA2Njg4NDUsMzkuODU1MDMxIDg3Ljc2MDA2MTYsMzguNTcwODU2MyA5MC4xNjcyMjI3LDM4LjUyOCBDOTAuNjk2NjU1NSwzOC41MTkxMjU4IDkxLjg4MDQyNzQsMzguNjUwMzM1MSA5Mi42NDcyMjUxLDM5LjI3MjUzODUgQzkzLjI5NDY5NCwzOS43OTc5MTQ5IDkzLjQ3MjgzODcsNDAuNTA3NjIzNyA5My41NTgwODY1LDQxLjAwNTczODEgQzkzLjY0MzMzNDUsNDEuNTAzODUyNSA5My43NDk0ODg1LDQyLjYzODU3IDkzLjY2NTEwNDEsNDMuNTI1MjA1MiBDOTIuNzAxOTUyOSw1My42NDUxMTgyIDg4LjUzNDQxMzMsNzguMjAzNDc4MyA4Ni40MTQyMDU3LDg5LjUzNzk1NDIgQzg1LjUxNzA2NjIsOTQuMzMzOTk1OCA4My43NTA1NzEsOTUuOTQyMDg0MSA4Mi4wNDAzOTkxLDk2LjA5OTQ1NjggQzc4LjMyMzc5OTYsOTYuNDQxNDY0MSA3NS41MDE1ODI3LDkzLjY0MzI2ODUgNzEuOTAxODc0Myw5MS4yODM2MTQzIEM2Ni4yNjkwNDE0LDg3LjU5MTIyMTIgNjMuMDg2ODQ5Miw4NS4yOTI2OTUyIDU3LjYxOTIwOTUsODEuNjg5NjAxNyBDNTEuMzAwNDA1OCw3Ny41MjU2MDM4IDU1LjM5NjYyMzIsNzUuMjM2OTk4MSA1OC45OTc2OTExLDcxLjQ5Njc3NjEgQzU5Ljk0MDEwNzYsNzAuNTE3OTQyMSA3Ni4zMTU1MzAyLDU1LjYyMzIyOTMgNzYuNjMyNDc3MSw1NC4yNzIwNDU0IEM3Ni42NzIxMTY1LDU0LjEwMzA1NzMgNzYuNzA4OTAzOSw1My40NzMxNDk2IDc2LjMzNDY4NjcsNTMuMTQwNTM1MiBDNzUuOTYwNDY5NSw1Mi44MDc5MjA4IDc1LjQwODE1NzMsNTIuOTIxNjYyIDc1LjAwOTU5MzMsNTMuMDEyMTIxMyBDNzQuNDQ0NjQxLDUzLjE0MDM0NDcgNjUuNDQ2MTE3NSw1OS4wODgwMzUxIDQ4LjAxNDAyMjgsNzAuODU1MTkyMiBDNDUuNDU5ODIxOCw3Mi42MDkxMDM3IDQzLjE0NjMwNTksNzMuNDYzNjY4MiA0MS4wNzM0NzUxLDczLjQxODg4NTkgQzM4Ljc4ODM0NTMsNzMuMzY5NTE2OSAzNC4zOTI2NzI1LDcyLjEyNjgzODggMzEuMTI0OTQxNiw3MS4wNjQ2MjgyIEMyNy4xMTY5MzY2LDY5Ljc2MTc4MzggMjMuOTMxNDU0LDY5LjA3Mjk2MDUgMjQuMjA4ODM4LDY2Ljg2MDMyNzYgQzI0LjM1MzMxNjcsNjUuNzA3ODUxNCAyNS45NDAzODMyLDY0LjUyOTIxNzIgMjguOTcwMDM3Niw2My4zMjQ0MjQ4IFoiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="Telegram"></div><div class="ic"><img class="gh" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTAuMjI2IDE3LjI4NGMtMi45NjUtLjM2LTUuMDU0LTIuNDkzLTUuMDU0LTUuMjU2IDAtMS4xMjMuNDA0LTIuMzM2IDEuMDc4LTMuMTQ0LS4yOTItLjc0MS0uMjQ3LTIuMzE0LjA5LTIuOTY1Ljg5OC0uMTEyIDIuMTExLjM2IDIuODMgMS4wMS44NTMtLjI2OSAxLjc1Mi0uNDA0IDIuODUzLS40MDQgMS4xIDAgMS45OTkuMTM1IDIuODA3LjM4Mi42OTYtLjYyOSAxLjkzMi0xLjEgMi44My0uOTg4LjMxNS42MDYuMzYgMi4xNzkuMDY3IDIuOTQyLjcyLjg1NCAxLjEwMSAyIDEuMTAxIDMuMTY3IDAgMi43NjMtMi4wODkgNC44NTItNS4wOTggNS4yMzQuNzYzLjQ5NCAxLjI4IDEuNTcyIDEuMjggMi44MDd2Mi4zMzZjMCAuNjc0LjU2MSAxLjA1NiAxLjIzNS43ODYgNC4wNjYtMS41NSA3LjI1NS01LjYxNSA3LjI1NS0xMC42NDZDMjMuNSA2LjE4OCAxOC4zMzQgMSAxMS45NzggMSA1LjYyIDEgLjUgNi4xODguNSAxMi41NDVjMCA0Ljk4NiAzLjE2NyA5LjEyIDcuNDM1IDEwLjY2OS42MDYuMjI1IDEuMTktLjE4IDEuMTktLjc4NlYyMC42M2EyLjkgMi45IDAgMCAxLTEuMDc4LjIyNGMtMS40ODMgMC0yLjM1OS0uODA4LTIuOTg3LTIuMzEzLS4yNDctLjYwNy0uNTE3LS45NjYtMS4wMzQtMS4wMzMtLjI3LS4wMjMtLjM1OS0uMTM1LS4zNTktLjI3IDAtLjI3LjQ1LS40NzEuODk4LS40NzEuNjUyIDAgMS4yMTMuNDA0IDEuNzk3IDEuMjM1LjQ1LjY1MS45MjEuOTQzIDEuNDgzLjk0My41NjEgMCAuOTItLjIwMiAxLjQzNy0uNzE5LjM4Mi0uMzgxLjY3NC0uNzE4Ljk0NC0uOTQzIi8+PC9zdmc+" alt="GitHub"></div></div>
+        <div class="foot"><a class="lnk">Terms</a> &amp; <a class="lnk">Privacy</a></div>
+      </div>
+    </div>
+    <figcaption><b>S6 Profile.</b> One Balance row. Theme lives here after login. Footer: official Telegram and GitHub icons; the words Terms &amp; Privacy link to krimonai.ton/terms and /privacy.</figcaption>
+  </figure>
+
+  <!-- S6b -->
+  <figure id="S6b">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="mid"><div class="msg me">Explain payment channels in two lines</div><div class="msg ai">You lock money once in your own contract. Each request takes only its price; you can withdraw the rest any time.</div><div class="receipt"><i class="coin usdt" role="img" aria-label="USDT"></i>412 tokens · $0.0004 · receipt ›</div></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Language</h3><div class="list"><div class="li"><span class="t">English</span><span class="check">✓</span></div><div class="li"><span class="t">Русский</span></div><div class="li"><span class="t">中文</span></div></div></div>
+    </div>
+    <figcaption><b>S6b Language.</b> From the code in the top bar or from Profile. Names are written in their own language. Works for guests too.</figcaption>
+  </figure>
+
+  <!-- S6c -->
+  <figure id="S6c">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>alex.ton</h3>
+        <div class="sub code">UQ…a1b2c3</div>
+        <div class="list">
+          <div class="li"><span class="t">Balance<small>USDT · GRAM</small></span><span class="v">$5.84</span><span class="chev"></span></div>
+          <div class="li"><span class="t">Referral programme<small>Earn 2% from friends' payments</small></span><span class="chev"></span></div>
+          <div class="li"><span class="t">API<small>For Dictator and other agents</small></span><span class="chev"></span></div>
+        </div>
+        <div class="sub" style="margin:12px 0 0">Theme</div>
+        <div class="seg2 three"><div class="on">System</div><div>Light</div><div>Dark</div></div>
+        <div class="list"><div class="li"><span class="t">Language</span><span class="v">English</span><span class="chev"></span></div><div class="li"><span class="t">Delete all my chats</span><span class="chev"></span></div></div>
+        <div class="btn red">Log out</div>
+        <div class="social"><div class="ic tg"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRsb2dvLWEiIHgxPSI1MCUiIHgyPSI1MCUiIHkxPSIwJSIgeTI9Ijk5LjI1OCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMkFBQkVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzIyOUVEOSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjY0IiBmaWxsPSJ1cmwoI3Rsb2dvLWEpIiBmaWxsLXJ1bGU9Im5vbnplcm8iLz4KICAgIDxwYXRoIGZpbGw9IiNGRkYiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTI4Ljk3MDAzNzYsNjMuMzI0NDI0OCBDNDcuNjI3MzM3Myw1NS4xOTU3MzU3IDYwLjA2ODQ1OTQsNDkuODM2ODA2MyA2Ni4yOTM0MDM2LDQ3LjI0NzYzNjYgQzg0LjA2Njg4NDUsMzkuODU1MDMxIDg3Ljc2MDA2MTYsMzguNTcwODU2MyA5MC4xNjcyMjI3LDM4LjUyOCBDOTAuNjk2NjU1NSwzOC41MTkxMjU4IDkxLjg4MDQyNzQsMzguNjUwMzM1MSA5Mi42NDcyMjUxLDM5LjI3MjUzODUgQzkzLjI5NDY5NCwzOS43OTc5MTQ5IDkzLjQ3MjgzODcsNDAuNTA3NjIzNyA5My41NTgwODY1LDQxLjAwNTczODEgQzkzLjY0MzMzNDUsNDEuNTAzODUyNSA5My43NDk0ODg1LDQyLjYzODU3IDkzLjY2NTEwNDEsNDMuNTI1MjA1MiBDOTIuNzAxOTUyOSw1My42NDUxMTgyIDg4LjUzNDQxMzMsNzguMjAzNDc4MyA4Ni40MTQyMDU3LDg5LjUzNzk1NDIgQzg1LjUxNzA2NjIsOTQuMzMzOTk1OCA4My43NTA1NzEsOTUuOTQyMDg0MSA4Mi4wNDAzOTkxLDk2LjA5OTQ1NjggQzc4LjMyMzc5OTYsOTYuNDQxNDY0MSA3NS41MDE1ODI3LDkzLjY0MzI2ODUgNzEuOTAxODc0Myw5MS4yODM2MTQzIEM2Ni4yNjkwNDE0LDg3LjU5MTIyMTIgNjMuMDg2ODQ5Miw4NS4yOTI2OTUyIDU3LjYxOTIwOTUsODEuNjg5NjAxNyBDNTEuMzAwNDA1OCw3Ny41MjU2MDM4IDU1LjM5NjYyMzIsNzUuMjM2OTk4MSA1OC45OTc2OTExLDcxLjQ5Njc3NjEgQzU5Ljk0MDEwNzYsNzAuNTE3OTQyMSA3Ni4zMTU1MzAyLDU1LjYyMzIyOTMgNzYuNjMyNDc3MSw1NC4yNzIwNDU0IEM3Ni42NzIxMTY1LDU0LjEwMzA1NzMgNzYuNzA4OTAzOSw1My40NzMxNDk2IDc2LjMzNDY4NjcsNTMuMTQwNTM1MiBDNzUuOTYwNDY5NSw1Mi44MDc5MjA4IDc1LjQwODE1NzMsNTIuOTIxNjYyIDc1LjAwOTU5MzMsNTMuMDEyMTIxMyBDNzQuNDQ0NjQxLDUzLjE0MDM0NDcgNjUuNDQ2MTE3NSw1OS4wODgwMzUxIDQ4LjAxNDAyMjgsNzAuODU1MTkyMiBDNDUuNDU5ODIxOCw3Mi42MDkxMDM3IDQzLjE0NjMwNTksNzMuNDYzNjY4MiA0MS4wNzM0NzUxLDczLjQxODg4NTkgQzM4Ljc4ODM0NTMsNzMuMzY5NTE2OSAzNC4zOTI2NzI1LDcyLjEyNjgzODggMzEuMTI0OTQxNiw3MS4wNjQ2MjgyIEMyNy4xMTY5MzY2LDY5Ljc2MTc4MzggMjMuOTMxNDU0LDY5LjA3Mjk2MDUgMjQuMjA4ODM4LDY2Ljg2MDMyNzYgQzI0LjM1MzMxNjcsNjUuNzA3ODUxNCAyNS45NDAzODMyLDY0LjUyOTIxNzIgMjguOTcwMDM3Niw2My4zMjQ0MjQ4IFoiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="Telegram"></div><div class="ic"><img class="gh" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTAuMjI2IDE3LjI4NGMtMi45NjUtLjM2LTUuMDU0LTIuNDkzLTUuMDU0LTUuMjU2IDAtMS4xMjMuNDA0LTIuMzM2IDEuMDc4LTMuMTQ0LS4yOTItLjc0MS0uMjQ3LTIuMzE0LjA5LTIuOTY1Ljg5OC0uMTEyIDIuMTExLjM2IDIuODMgMS4wMS44NTMtLjI2OSAxLjc1Mi0uNDA0IDIuODUzLS40MDQgMS4xIDAgMS45OTkuMTM1IDIuODA3LjM4Mi42OTYtLjYyOSAxLjkzMi0xLjEgMi44My0uOTg4LjMxNS42MDYuMzYgMi4xNzkuMDY3IDIuOTQyLjcyLjg1NCAxLjEwMSAyIDEuMTAxIDMuMTY3IDAgMi43NjMtMi4wODkgNC44NTItNS4wOTggNS4yMzQuNzYzLjQ5NCAxLjI4IDEuNTcyIDEuMjggMi44MDd2Mi4zMzZjMCAuNjc0LjU2MSAxLjA1NiAxLjIzNS43ODYgNC4wNjYtMS41NSA3LjI1NS01LjYxNSA3LjI1NS0xMC42NDZDMjMuNSA2LjE4OCAxOC4zMzQgMSAxMS45NzggMSA1LjYyIDEgLjUgNi4xODguNSAxMi41NDVjMCA0Ljk4NiAzLjE2NyA5LjEyIDcuNDM1IDEwLjY2OS42MDYuMjI1IDEuMTktLjE4IDEuMTktLjc4NlYyMC42M2EyLjkgMi45IDAgMCAxLTEuMDc4LjIyNGMtMS40ODMgMC0yLjM1OS0uODA4LTIuOTg3LTIuMzEzLS4yNDctLjYwNy0uNTE3LS45NjYtMS4wMzQtMS4wMzMtLjI3LS4wMjMtLjM1OS0uMTM1LS4zNTktLjI3IDAtLjI3LjQ1LS40NzEuODk4LS40NzEuNjUyIDAgMS4yMTMuNDA0IDEuNzk3IDEuMjM1LjQ1LjY1MS45MjEuOTQzIDEuNDgzLjk0My41NjEgMCAuOTItLjIwMiAxLjQzNy0uNzE5LjM4Mi0uMzgxLjY3NC0uNzE4Ljk0NC0uOTQzIi8+PC9zdmc+" alt="GitHub"></div></div>
+        <div class="foot"><a class="lnk">Terms</a> &amp; <a class="lnk">Privacy</a></div></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Log out?</h3><div class="sub">Your chats and $5.84 stay with alex.ton. Connect the same wallet again and they are back. API keys keep working.</div><div class="btn red">Log out</div><div class="btn gray">Cancel</div></div>
+    </div>
+    <figcaption><b>S6c Log out.</b> Says first what people fear: money and chats are not lost.</figcaption>
+  </figure>
+
+  <!-- S6d -->
+  <figure id="S6d">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>alex.ton</h3>
+        <div class="sub code">UQ…a1b2c3</div>
+        <div class="list">
+          <div class="li"><span class="t">Balance<small>USDT · GRAM</small></span><span class="v">$5.84</span><span class="chev"></span></div>
+          <div class="li"><span class="t">Referral programme<small>Earn 2% from friends' payments</small></span><span class="chev"></span></div>
+          <div class="li"><span class="t">API<small>For Dictator and other agents</small></span><span class="chev"></span></div>
+        </div>
+        <div class="sub" style="margin:12px 0 0">Theme</div>
+        <div class="seg2 three"><div class="on">System</div><div>Light</div><div>Dark</div></div>
+        <div class="list"><div class="li"><span class="t">Language</span><span class="v">English</span><span class="chev"></span></div><div class="li"><span class="t">Delete all my chats</span><span class="chev"></span></div></div>
+        <div class="btn red">Log out</div>
+        <div class="social"><div class="ic tg"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRsb2dvLWEiIHgxPSI1MCUiIHgyPSI1MCUiIHkxPSIwJSIgeTI9Ijk5LjI1OCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMkFBQkVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzIyOUVEOSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjY0IiBmaWxsPSJ1cmwoI3Rsb2dvLWEpIiBmaWxsLXJ1bGU9Im5vbnplcm8iLz4KICAgIDxwYXRoIGZpbGw9IiNGRkYiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTI4Ljk3MDAzNzYsNjMuMzI0NDI0OCBDNDcuNjI3MzM3Myw1NS4xOTU3MzU3IDYwLjA2ODQ1OTQsNDkuODM2ODA2MyA2Ni4yOTM0MDM2LDQ3LjI0NzYzNjYgQzg0LjA2Njg4NDUsMzkuODU1MDMxIDg3Ljc2MDA2MTYsMzguNTcwODU2MyA5MC4xNjcyMjI3LDM4LjUyOCBDOTAuNjk2NjU1NSwzOC41MTkxMjU4IDkxLjg4MDQyNzQsMzguNjUwMzM1MSA5Mi42NDcyMjUxLDM5LjI3MjUzODUgQzkzLjI5NDY5NCwzOS43OTc5MTQ5IDkzLjQ3MjgzODcsNDAuNTA3NjIzNyA5My41NTgwODY1LDQxLjAwNTczODEgQzkzLjY0MzMzNDUsNDEuNTAzODUyNSA5My43NDk0ODg1LDQyLjYzODU3IDkzLjY2NTEwNDEsNDMuNTI1MjA1MiBDOTIuNzAxOTUyOSw1My42NDUxMTgyIDg4LjUzNDQxMzMsNzguMjAzNDc4MyA4Ni40MTQyMDU3LDg5LjUzNzk1NDIgQzg1LjUxNzA2NjIsOTQuMzMzOTk1OCA4My43NTA1NzEsOTUuOTQyMDg0MSA4Mi4wNDAzOTkxLDk2LjA5OTQ1NjggQzc4LjMyMzc5OTYsOTYuNDQxNDY0MSA3NS41MDE1ODI3LDkzLjY0MzI2ODUgNzEuOTAxODc0Myw5MS4yODM2MTQzIEM2Ni4yNjkwNDE0LDg3LjU5MTIyMTIgNjMuMDg2ODQ5Miw4NS4yOTI2OTUyIDU3LjYxOTIwOTUsODEuNjg5NjAxNyBDNTEuMzAwNDA1OCw3Ny41MjU2MDM4IDU1LjM5NjYyMzIsNzUuMjM2OTk4MSA1OC45OTc2OTExLDcxLjQ5Njc3NjEgQzU5Ljk0MDEwNzYsNzAuNTE3OTQyMSA3Ni4zMTU1MzAyLDU1LjYyMzIyOTMgNzYuNjMyNDc3MSw1NC4yNzIwNDU0IEM3Ni42NzIxMTY1LDU0LjEwMzA1NzMgNzYuNzA4OTAzOSw1My40NzMxNDk2IDc2LjMzNDY4NjcsNTMuMTQwNTM1MiBDNzUuOTYwNDY5NSw1Mi44MDc5MjA4IDc1LjQwODE1NzMsNTIuOTIxNjYyIDc1LjAwOTU5MzMsNTMuMDEyMTIxMyBDNzQuNDQ0NjQxLDUzLjE0MDM0NDcgNjUuNDQ2MTE3NSw1OS4wODgwMzUxIDQ4LjAxNDAyMjgsNzAuODU1MTkyMiBDNDUuNDU5ODIxOCw3Mi42MDkxMDM3IDQzLjE0NjMwNTksNzMuNDYzNjY4MiA0MS4wNzM0NzUxLDczLjQxODg4NTkgQzM4Ljc4ODM0NTMsNzMuMzY5NTE2OSAzNC4zOTI2NzI1LDcyLjEyNjgzODggMzEuMTI0OTQxNiw3MS4wNjQ2MjgyIEMyNy4xMTY5MzY2LDY5Ljc2MTc4MzggMjMuOTMxNDU0LDY5LjA3Mjk2MDUgMjQuMjA4ODM4LDY2Ljg2MDMyNzYgQzI0LjM1MzMxNjcsNjUuNzA3ODUxNCAyNS45NDAzODMyLDY0LjUyOTIxNzIgMjguOTcwMDM3Niw2My4zMjQ0MjQ4IFoiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="Telegram"></div><div class="ic"><img class="gh" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTAuMjI2IDE3LjI4NGMtMi45NjUtLjM2LTUuMDU0LTIuNDkzLTUuMDU0LTUuMjU2IDAtMS4xMjMuNDA0LTIuMzM2IDEuMDc4LTMuMTQ0LS4yOTItLjc0MS0uMjQ3LTIuMzE0LjA5LTIuOTY1Ljg5OC0uMTEyIDIuMTExLjM2IDIuODMgMS4wMS44NTMtLjI2OSAxLjc1Mi0uNDA0IDIuODUzLS40MDQgMS4xIDAgMS45OTkuMTM1IDIuODA3LjM4Mi42OTYtLjYyOSAxLjkzMi0xLjEgMi44My0uOTg4LjMxNS42MDYuMzYgMi4xNzkuMDY3IDIuOTQyLjcyLjg1NCAxLjEwMSAyIDEuMTAxIDMuMTY3IDAgMi43NjMtMi4wODkgNC44NTItNS4wOTggNS4yMzQuNzYzLjQ5NCAxLjI4IDEuNTcyIDEuMjggMi44MDd2Mi4zMzZjMCAuNjc0LjU2MSAxLjA1NiAxLjIzNS43ODYgNC4wNjYtMS41NSA3LjI1NS01LjYxNSA3LjI1NS0xMC42NDZDMjMuNSA2LjE4OCAxOC4zMzQgMSAxMS45NzggMSA1LjYyIDEgLjUgNi4xODguNSAxMi41NDVjMCA0Ljk4NiAzLjE2NyA5LjEyIDcuNDM1IDEwLjY2OS42MDYuMjI1IDEuMTktLjE4IDEuMTktLjc4NlYyMC42M2EyLjkgMi45IDAgMCAxLTEuMDc4LjIyNGMtMS40ODMgMC0yLjM1OS0uODA4LTIuOTg3LTIuMzEzLS4yNDctLjYwNy0uNTE3LS45NjYtMS4wMzQtMS4wMzMtLjI3LS4wMjMtLjM1OS0uMTM1LS4zNTktLjI3IDAtLjI3LjQ1LS40NzEuODk4LS40NzEuNjUyIDAgMS4yMTMuNDA0IDEuNzk3IDEuMjM1LjQ1LjY1MS45MjEuOTQzIDEuNDgzLjk0My41NjEgMCAuOTItLjIwMiAxLjQzNy0uNzE5LjM4Mi0uMzgxLjY3NC0uNzE4Ljk0NC0uOTQzIi8+PC9zdmc+" alt="GitHub"></div></div>
+        <div class="foot"><a class="lnk">Terms</a> &amp; <a class="lnk">Privacy</a></div></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Delete all chats?</h3><div class="sub">All your chats, pictures and videos will be deleted on all devices. This cannot be undone. Your balance and API keys stay.</div><div class="btn red">Delete all chats</div><div class="btn gray">Cancel</div></div>
+    </div>
+    <figcaption><b>S6d Delete all my chats.</b> From Profile. Money, channels and API keys are not touched.</figcaption>
+  </figure>
+
+  <!-- S7 -->
+  <figure id="S7">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet">
+        <h3>Referral programme</h3>
+        <div class="sub">Invite people with your link. From every payment they make you get <b style="color:var(--text)">2%</b>, sent straight to your wallet by the contract. Nothing to withdraw.</div>
+        <div class="list"><div class="li"><span class="t code">krimonai.ton/a1b2c3</span><span class="copy">Share</span></div></div>
+        <div class="sub" style="margin-top:-4px">In Telegram: Share opens Telegram's share sheet. Elsewhere this button is Copy.</div>
+        <div class="stats">
+          <div>Invited<b>14</b></div><div>Active, 30 days <i class="gold">●</i><b>6</b></div>
+          <div>Paid to you, USDT<b>3.18</b></div><div>Paid to you, GRAM<b>1.07</b></div>
+        </div>
+        <div class="sub">Payouts arrive with the note "Referral income from krimonai.ton".</div>
+        <div class="note"><b>Run a big channel?</b> Get 4% instead of 2%. Write to <b>@krimon</b> in Telegram.</div>
+      </div>
+    </div>
+    <figcaption><b>S7 Referrals.</b> One button: Share inside Telegram, Copy everywhere else.</figcaption>
+  </figure>
+
+  <!-- S7b -->
+  <figure id="S7b">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>Referral programme</h3><div class="sub">Invite people with your link. From every payment they make you get <b style="color:var(--text)">2%</b>, sent straight to your wallet by the contract. Nothing to withdraw.</div><div class="list"><div class="li"><span class="t code">krimonai.ton/a1b2c3</span><span class="copy">Share</span></div></div><ol class="steps"><li><b>Share the link.</b></li><li><b>A friend connects a wallet</b> and adds money. They stay yours for good.</li><li><b>You get 2%</b> in USDT or GRAM each time their payments are settled.</li></ol><div class="note"><b>Run a big channel?</b> Get 4% instead of 2%. Write to <b>@krimon</b> in Telegram.</div></div>
+    </div>
+    <figcaption><b>S7b Referrals, nobody yet.</b> No zeros on the screen: the link and how it works.</figcaption>
+  </figure>
+
+  <!-- S8 -->
+  <figure id="S8">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet">
+        <h3>API</h3>
+        <div class="sub">Requests are paid from your USDT and GRAM channels, by the same rules as the chat.</div>
+                <div class="list"><div class="li"><span class="t" style="color:var(--muted)">Key name, e.g. Dictator<small>Up to 32 characters</small></span><span class="copy">Create</span></div></div>
+        <div class="list"><div class="li"><span class="t">Dictator · Mac<small class="code">sk-kai-…9f2c · used today</small></span><span class="more">⋯</span></div></div>
+        <div class="list">
+          <div class="li"><span class="t">Base URL<small class="code">https://api.&lt;domain&gt;/v1</small></span><span class="copy">Copy</span></div>
+          <div class="li"><span class="t">API type<small>Chat Completions</small></span><span class="copy">Copy</span></div>
+        </div>
+        <div class="btn gray">Copy all</div>
+        <div class="note"><b>krimonai.ton × Dictator × Telegram.</b> Dictator → Providers → Custom (OpenAI-compatible) → paste. Errors show in Dictator in plain words, e.g. "Not enough money: about $0.30 needed, $0.12 left. Top up at krimonai.ton."</div>
+      </div>
+    </div>
+    <figcaption><b>S8 API.</b> No separate API channel (Denis). No API limits (Denis): the deposit is the limit, and the user can withdraw any time. No model table.</figcaption>
+  </figure>
+
+  <!-- S8b -->
+  <figure id="S8b">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>API</h3>
+        <div class="sub">Requests are paid from your USDT and GRAM channels, by the same rules as the chat.</div>
+                <div class="list"><div class="li"><span class="t" style="color:var(--muted)">Key name, e.g. Dictator</span><span class="copy">Create</span></div></div>
+        <div class="list"><div class="li"><span class="t">Dictator · Mac<small class="code">sk-kai-…9f2c · used today</small></span><span class="more">⋯</span></div></div>
+        <div class="list">
+          <div class="li"><span class="t">Base URL<small class="code">https://api.&lt;domain&gt;/v1</small></span><span class="copy">Copy</span></div>
+          <div class="li"><span class="t">API type<small>Chat Completions</small></span><span class="copy">Copy</span></div>
+        </div>
+        <div class="btn gray">Copy all</div>
+        <div class="note"><b>krimonai.ton × Dictator × Telegram.</b> Dictator → Providers → Custom (OpenAI-compatible) → paste. Errors show in Dictator in plain words, e.g. "Not enough money: about $0.30 needed, $0.12 left. Top up at krimonai.ton."</div></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Your new key: Dictator</h3><div class="list"><div class="li"><span class="t code">sk-kai-EXAMPLE-9f2c</span><span class="copy">Copy</span></div></div><div class="fail"><b>Copy it now.</b> We show the full key only once. Anyone who has it can spend your balance here.</div><div class="btn">Copy key and connection data</div><div class="btn gray">Done</div></div>
+    </div>
+    <figcaption><b>S8b New key.</b> The full key is shown once, with a warning before the window closes.</figcaption>
+  </figure>
+
+  <!-- S8c -->
+  <figure id="S8c">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic">EN</div><div class="pill money">$5.84</div><div class="pill">alex.ton</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><h3>API</h3>
+        <div class="sub">Requests are paid from your USDT and GRAM channels, by the same rules as the chat.</div>
+                <div class="list"><div class="li"><span class="t" style="color:var(--muted)">Key name, e.g. Dictator</span><span class="copy">Create</span></div></div>
+        <div class="list"><div class="li"><span class="t">Dictator · Mac<small class="code">sk-kai-…9f2c · used today</small></span><span class="more">⋯</span></div></div>
+        <div class="list">
+          <div class="li"><span class="t">Base URL<small class="code">https://api.&lt;domain&gt;/v1</small></span><span class="copy">Copy</span></div>
+          <div class="li"><span class="t">API type<small>Chat Completions</small></span><span class="copy">Copy</span></div>
+        </div>
+        <div class="btn gray">Copy all</div>
+        <div class="note"><b>krimonai.ton × Dictator × Telegram.</b> Dictator → Providers → Custom (OpenAI-compatible) → paste. Errors show in Dictator in plain words, e.g. "Not enough money: about $0.30 needed, $0.12 left. Top up at krimonai.ton."</div></div>
+      <div class="dim"></div><div class="picker auto"><div class="grab"></div><h3>Revoke "Dictator · Mac"?</h3><div class="sub">Programs that use this key stop working at once. Your money and other keys are not touched.</div><div class="btn red">Revoke</div><div class="btn gray">Cancel</div></div>
+    </div>
+    <figcaption><b>S8c Revoke a key.</b> From ⋯ on a key (Rename, Revoke).</figcaption>
+  </figure>
+
+  <!-- S13 -->
+  <figure id="S13">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic"><svg class="sun"><use href="#sun"/></svg><svg class="moon"><use href="#moon"/></svg></div><div class="ic">EN</div><div class="pill accent">Connect</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><div class="prose"><h3>Terms</h3><div class="sub">Draft, not in force. Short version of the full text.</div><h4>Who may use it</h4><p>People of 18 and older. Not for people in Iran, North Korea, Cuba, Crimea, the Donetsk and Luhansk regions or other places under comprehensive US sanctions, or for people on sanctions lists. From the United States we take no payments.</p><h4>Your money</h4><p>It stays in your own channel contract, up to $100. Our server signs the charges, so you trust us up to that amount. Each charge has a receipt. Prices include our service fee.</p><h4>Taking it back</h4><p>Withdraw the rest any time. If the service is down, you can do it yourself in 24 hours.</p><h4>Answers can be wrong</h4><p>Check important information. This is not medical, legal or financial advice.</p><h4>What is not allowed</h4><p>Sexual content with minors or real people without consent, weapons of mass harm, malware, fraud, and more: see the full list.</p></div></div>
+    </div>
+    <figcaption><b>S13 Terms.</b> Static page <code>krimonai.ton/terms</code>, open to everyone. The page scrolls. Short version of <code>docs/legal/terms.en.md</code>; a lawyer reviews it before launch.</figcaption>
+  </figure>
+
+  <!-- S14 -->
+  <figure id="S14">
+    <div class="phone">
+      <div class="top"><div class="logo">krimonai<span>.ton</span></div><div class="ic"><svg class="sun"><use href="#sun"/></svg><svg class="moon"><use href="#moon"/></svg></div><div class="ic">EN</div><div class="pill accent">Connect</div></div>
+      <div class="tabs2"><div>New chat</div><div>Chats</div></div>
+      <div class="sheet"><div class="prose"><h3>Privacy</h3><div class="sub">Draft, not in force. Short version of the full text.</div><h4>What we keep</h4><p>Wallet address, language, receipts, and your chats with their files. No name, e-mail or phone.</p><h4>How chats are kept</h4><p>Encrypted on our server. This is not end-to-end encryption: our server handles the text while you use the service.</p><h4>Who else gets your requests</h4><p>Companies that run AI models. They do not get your wallet address. They have their own rules: some keep requests for a time, some may train models on them.</p><h4>What we do not do</h4><p>We do not read or sell your chats and do not train models on them.</p><h4>What is public</h4><p>Payments on the TON blockchain, and who invited you. They cannot be deleted.</p><h4>Delete</h4><p>Profile → Delete all my chats.</p></div></div>
+    </div>
+    <figcaption><b>S14 Privacy.</b> Static page <code>krimonai.ton/privacy</code>. Honest about chat storage: encrypted on our server, but not end-to-end.</figcaption>
+  </figure>
+
+</div>
+
+</body>
+</html>

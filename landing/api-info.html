@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<title>KrimonAi.ton API</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+:root { --bg:#0b0f17; --card:#151b26; --line:#263042; --text:#f2f5fa; --muted:#8a96ab; --accent:#3b9bff; color-scheme:dark;
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC",sans-serif }
+@media (prefers-color-scheme:light){:root{--bg:#f2f2f7;--card:#fff;--line:#dfe3ea;--text:#0b1220;--muted:#626c7e;--accent:#1b73bb;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:24px 20px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:18px}.logo span{color:var(--accent)}
+.langs button{font:600 13px/1 inherit;font-family:inherit;color:var(--muted);background:none;border:1px solid var(--line);border-radius:14px;height:30px;min-width:38px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:28px;line-height:1.2;margin:28px 0 8px}
+p,ol{color:var(--muted);margin:8px 0}
+ol{padding-left:22px}li{margin:4px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;overflow-x:auto}
+.box b{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+code,pre{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text)}
+pre{margin:0}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="logo">KrimonAi<span>.ton</span></div>
+    <div class="langs" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ru">RU</button><button data-lang="zh">中文</button></div></div>
+  <h1 data-t="h">This is the API address of KrimonAi.ton</h1>
+  <p data-t="lead">An OpenAI-compatible API: pay per request from your own payment channel on TON. This page is for people; programs get JSON here.</p>
+  <div class="box"><b data-t="base">Base URL</b><code>https://krimonai.com/v1</code></div>
+  <p data-t="keyh"><strong>How to get a key</strong></p>
+  <ol>
+    <li data-t="k1">Open krimonai.ton in Telegram or in a TON wallet browser.</li>
+    <li data-t="k2">Connect your wallet and fund a channel (GRAM or USDT).</li>
+    <li data-t="k3">Profile → API → create a key. It is shown once; keep it private.</li>
+  </ol>
+  <div class="box"><b data-t="ex">Example</b><pre>curl https://krimonai.com/v1/models
+curl https://krimonai.com/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"MODEL_ID","messages":[{"role":"user","content":"Hi"}]}'</pre></div>
+  <p><a href="/v1/models">/v1/models</a> <span data-t="mod">— the list of models and prices (public, no key needed).</span></p>
+  <p data-t="safe">We never ask for your key, seed phrase or a deposit in a message. Nothing on this page needs a login.</p>
+</main>
+<script>
+const T={
+ru:{h:'Это адрес API KrimonAi.ton',lead:'API, совместимый с OpenAI: платите за каждый запрос из своего платёжного канала в TON. Эта страница для людей, программы получают здесь JSON.',base:'Базовый адрес',
+keyh:'<strong>Как получить ключ</strong>',k1:'Откройте krimonai.ton в Telegram или в браузере TON-кошелька.',k2:'Подключите кошелёк и пополните канал (GRAM или USDT).',k3:'Профиль → API → создать ключ. Он показывается один раз, храните его в тайне.',
+ex:'Пример',mod:'— список моделей и цены (открыто, ключ не нужен).',safe:'Мы никогда не просим ключ, seed-фразу или депозит в сообщении. Для этой страницы вход не нужен.'},
+zh:{h:'这是 KrimonAi.ton 的 API 地址',lead:'兼容 OpenAI 的 API：按次从您自己的 TON 支付通道付费。本页面供人阅读，程序在此会得到 JSON。',base:'基础地址',
+keyh:'<strong>如何获取密钥</strong>',k1:'在 Telegram 或 TON 钱包浏览器中打开 krimonai.ton。',k2:'连接钱包并为通道充值（GRAM 或 USDT）。',k3:'个人资料 → API → 创建密钥。密钥只显示一次，请妥善保管。',
+ex:'示例',mod:'— 模型与价格列表（公开，无需密钥）。',safe:'我们绝不会通过消息索要密钥、助记词或充值。本页面无需登录。'}};
+const parts=[...document.querySelectorAll('[data-t]')];
+T.en=Object.fromEntries(parts.map(e=>[e.dataset.t,e.innerHTML]));
+const bs=[...document.querySelectorAll('[data-lang]')];
+function show(l){document.documentElement.lang=l==='zh'?'zh-CN':l;parts.forEach(e=>{e.innerHTML=T[l][e.dataset.t]});bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l))}
+bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.lang)));
+const w=(location.hash.slice(1)||navigator.language||'').slice(0,2);
+show(w in T?w:'en');
+</script>
+</body>
+</html>

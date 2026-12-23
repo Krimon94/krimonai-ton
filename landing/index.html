@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<title>krimonai.ton</title>
+<meta name="description" content="AI chats and an API for your agents. Log in with a wallet, pay per request, take back what you did not spend.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* Colours and shapes of the site: frontend/src/style.css. */
+:root {
+  --bg: #0b0f17; --surface: #151b26; --surface2: #1d2533; --line: #263042; --text: #f2f5fa; --muted: #8a96ab;
+  --accent: #3b9bff; --fill: #2079dc; --accent-soft: rgba(59, 155, 255, .16); --green: #35c27a;
+  color-scheme: dark;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f2f2f7; --surface: #fff; --surface2: #eef1f6; --line: #dfe3ea; --text: #0b1220; --muted: #626c7e;
+    --accent: #1b73bb; --fill: #1f78c1; --accent-soft: rgba(36, 129, 204, .12); --green: #187f49;
+    color-scheme: light;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
+h1, h2, p, dl, dd { margin: 0; }
+.page { max-width: 1040px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.logo { font-weight: 800; letter-spacing: -.3px; font-size: 18px; }
+.logo span { color: var(--accent); }
+.langs { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 17px; padding: 2px; }
+.langs button { font: 600 13px/1 inherit; font-family: inherit; color: var(--muted); background: none; border: 0; border-radius: 15px; min-width: 40px; height: 30px; padding: 0 10px; cursor: pointer; }
+.langs button[aria-pressed=true] { background: var(--fill); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.hero { display: grid; gap: 40px; align-items: center; padding: 48px 0 44px; }
+.soon { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 4px 10px; margin-bottom: 18px; }
+h1 { font-size: clamp(32px, 7.4vw, 52px); line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+.lead { color: var(--muted); font-size: 18px; margin-top: 18px; max-width: 30em; text-wrap: pretty; }
+
+.orbit { position: relative; width: min(100%, 400px); margin: 0 auto; padding: 34px 0; isolation: isolate; }
+.orbit::before, .orbit::after { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; translate: -50% -50%; z-index: -1; }
+.orbit::before { width: min(100%, 372px); aspect-ratio: 1; border: 1px dashed var(--accent); opacity: .75; animation: turn 120s linear infinite; }
+.orbit::after { width: min(84%, 312px); aspect-ratio: 1; background: var(--accent-soft); }
+@keyframes turn { to { rotate: 1turn; } }
+.talk { display: grid; gap: 10px; width: min(100%, 320px); margin: 0 auto; font-size: 15px; }
+.msg { border-radius: 18px; padding: 10px 14px; border: 1px solid var(--line); background: var(--surface); }
+.me { justify-self: end; background: var(--fill); border-color: var(--fill); color: #fff; max-width: 84%; }
+.receipt { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 13px; }
+.receipt div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.receipt dt { color: var(--muted); }
+.receipt dd { font-variant-numeric: tabular-nums; }
+.receipt .back dd { color: var(--green); font-weight: 600; }
+.example { text-align: center; font-size: 12px; color: var(--muted); }
+
+.facts { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; display: grid; }
+.facts section { padding: 22px; border-top: 1px solid var(--line); }
+.facts section:first-child { border-top: 0; }
+h2 { font-size: 17px; letter-spacing: -.01em; margin-bottom: 6px; }
+.facts p { color: var(--muted); font-size: 15px; text-wrap: pretty; }
+footer { color: var(--muted); font-size: 14px; padding-top: 28px; max-width: 46em; text-wrap: pretty; }
+
+.live { background: var(--surface); border: 1px solid var(--accent); border-radius: 20px; padding: 24px 22px; margin-bottom: 20px; }
+.live h2 { font-size: 22px; margin-bottom: 8px; }
+.live h3 { font-size: 16px; margin: 20px 0 6px; }
+.live p, .live li { color: var(--muted); font-size: 15px; text-wrap: pretty; }
+.live ol { margin: 6px 0 0; padding-left: 22px; display: grid; gap: 6px; }
+.live code { background: var(--surface2); border-radius: 6px; padding: 1px 6px; font-size: 14px; color: var(--text); }
+.btn { display: inline-block; margin-top: 16px; font-weight: 600; font-size: 15px; color: #fff; background: var(--fill); border-radius: 12px; padding: 10px 18px; text-decoration: none; }
+
+@media (min-width: 820px) {
+  .page { padding-left: 32px; padding-right: 32px; }
+  .hero { grid-template-columns: 1.1fr .9fr; padding: 84px 0 76px; }
+  .facts { grid-template-columns: repeat(3, 1fr); }
+  .facts section { border-top: 0; border-left: 1px solid var(--line); padding: 26px; }
+  .facts section:first-child { border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .orbit::before { animation: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="logo">krimonai<span>.ton</span></div>
+    <div class="langs" role="group" aria-label="Language" hidden>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+      <button type="button" data-lang="zh" lang="zh-CN" aria-label="中文">中文</button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <p class="soon" data-t="soon">Live since 23 December 2026</p>
+        <h1 data-t="title">Pay for the answer. Keep the rest.</h1>
+        <p class="lead" data-t="lead">krimonai.ton: AI chats and an API for your agents. You log in with your wallet, pay for each request and take back what you did not spend.</p>
+      </div>
+      <div class="orbit">
+        <div class="talk">
+          <p class="msg me" data-t="ask">Explain a payment channel in one sentence.</p>
+          <p class="msg" data-t="answer">You put money in your own contract and pay for each request out of it. You can take out unspent money any time.</p>
+          <dl class="receipt">
+            <div><dt data-t="paid">This answer</dt><dd>0.002 USDT</dd></div>
+            <div class="back"><dt data-t="left">Still yours</dt><dd>4.998 USDT</dd></div>
+          </dl>
+          <p class="example" data-t="example">An example, not a price</p>
+        </div>
+      </div>
+    </div>
+    <section class="live" id="live">
+      <h2 data-t="liveH">We are live</h2>
+      <p data-t="liveLead">krimonai.ton opened on 23 December 2026. Here is how to find and open it.</p>
+      <h3 data-t="tgH">On a phone: from Telegram</h3>
+      <ol>
+        <li data-t="tg1">Open our channel in English and tap the krimonai.ton link in it. Or send yourself the text krimonai.ton and tap it: the site opens in Telegram's built-in browser.</li>
+        <li data-t="tg2">On Android, if nothing happens, turn on the built-in browser in Telegram's settings first.</li>
+        <li data-t="tg3">Tap Connect, accept the rules and choose a TON wallet: Wallet in Telegram, Tonkeeper or MyTonWallet.</li>
+        <li data-t="tg4">Confirm in the wallet, then come back to Telegram yourself.</li>
+        <li data-t="tg5">A white screen sometimes happens on the first open: close the page and open it again.</li>
+        <li data-t="tg6">In Telegram on a computer the plain text krimonai.ton is not a link. Send yourself tonsite://krimonai.ton and click it.</li>
+      </ol>
+      <h3 data-t="pcH">On a computer</h3>
+      <p data-t="pc1">An ordinary browser cannot open .ton sites by itself. We tested Brave with the MyTonWallet extension and its TON proxy turned on.</p>
+      <ol>
+        <li data-t="pc2">Install the MyTonWallet extension and turn on its TON proxy.</li>
+        <li data-t="pc3">Type krimonai.ton in the address bar.</li>
+        <li data-t="pc4">Connect: choose the extension, or scan the QR code with a wallet on your phone and confirm there.</li>
+      </ol>
+      <h3 data-t="apiH">For developers: API</h3>
+      <p data-t="api1">Works with OpenAI-compatible clients. Base URL:</p>
+      <p><code>https://krimonai.com/v1</code></p>
+      <p data-t="api2">Create the key on the site in Profile → API.</p>
+      <a class="btn" href="https://t.me/krimonai" data-t="tgBtn">Telegram channel</a>
+      <!-- GITHUB LINK: add when the public repo exists -->
+    </section>
+    <div class="facts">
+      <section>
+        <h2 data-t="h1">Your money stays yours</h2>
+        <p data-t="p1">It lies in a contract of your own, in GRAM or USDT. You can take out unspent money any time, even if our server is down: then it takes 24 hours.</p>
+      </section>
+      <section>
+        <h2 data-t="h2">A wallet, nothing else</h2>
+        <p data-t="p2">No email, no card, no subscription. You see about what a message will cost before you send it, and get a receipt after.</p>
+      </section>
+      <section>
+        <h2 data-t="h3">For people and programs</h2>
+        <p data-t="p3">Open models in the chat. The same balance works through an API in the OpenAI format, so your own tools and agents can use it.</p>
+      </section>
+    </div>
+  </main>
+  <footer data-t="foot">The service is at krimonai.ton: in Telegram and in browsers that can open .ton sites. Only deposit through the site itself: if somebody asks you for a deposit in our name somewhere else, it is not us.</footer>
+</div>
+<script>
+const T = {
+  ru: {
+    soon: 'Работает с 23 декабря 2026',
+    foot: 'Сервис работает на krimonai.ton: в Telegram и в браузерах, которые открывают сайты .ton. Пополняйте только на самом сайте: если кто-то просит пополнение от нашего имени в другом месте, это не мы.',
+    liveH: 'Мы запустились',
+    liveLead: 'krimonai.ton открылся 23 декабря 2026. Вот как его найти и открыть.',
+    tgH: 'На телефоне: из Telegram',
+    tg1: 'Откройте наш канал на английском и нажмите в нём ссылку krimonai.ton. Или отправьте себе текст krimonai.ton и нажмите на него: сайт откроется во встроенном браузере Telegram.',
+    tg2: 'На Android, если ничего не происходит, сначала включите встроенный браузер в настройках Telegram.',
+    tg3: 'Нажмите «Подключить», примите правила и выберите TON-кошелёк: Wallet в Telegram, Tonkeeper или MyTonWallet.',
+    tg4: 'Подтвердите в кошельке и вернитесь в Telegram сами.',
+    tg5: 'Иногда при первом открытии бывает белый экран: закройте страницу и откройте снова.',
+    tg6: 'В Telegram на компьютере текст krimonai.ton ссылкой не становится. Отправьте себе tonsite://krimonai.ton и нажмите на него.',
+    pcH: 'На компьютере',
+    pc1: 'Обычный браузер сам не открывает сайты .ton. Мы проверили Brave с расширением MyTonWallet и включённым в нём TON-прокси.',
+    pc2: 'Установите расширение MyTonWallet и включите в нём TON-прокси.',
+    pc3: 'Введите krimonai.ton в адресной строке.',
+    pc4: 'Подключитесь: выберите расширение или отсканируйте QR-код кошельком на телефоне и подтвердите там.',
+    apiH: 'Разработчикам: API',
+    api1: 'Работает с клиентами, совместимыми с OpenAI. Базовый адрес:',
+    api2: 'Ключ создаётся на сайте: Профиль → API.',
+    tgBtn: 'Канал в Telegram',
+    title: 'Платите за ответ. Остальное ваше.',
+    lead: 'krimonai.ton: ИИ-чаты и API для ваших агентов. Вы входите кошельком, платите за каждый запрос и забираете то, что не потратили.',
+    ask: 'Объясни платёжный канал одной фразой.',
+    answer: 'Вы кладёте деньги в свой контракт и платите из него за каждый запрос. Неизрасходованное можно забрать в любой момент.',
+    paid: 'Этот ответ', left: 'Осталось вашим', example: 'Это пример, а не цена',
+    h1: 'Деньги остаются вашими',
+    p1: 'Они лежат в вашем собственном контракте, в GRAM или USDT. Неизрасходованное можно забрать в любой момент, даже если наш сервер не работает: тогда это займёт 24 часа.',
+    h2: 'Нужен только кошелёк',
+    p2: 'Без почты, карты и подписки. До отправки видно, сколько примерно будет стоить сообщение, а после приходит чек.',
+    h3: 'Для людей и программ',
+    p3: 'В чате работают открытые модели. Тот же баланс доступен через API в формате OpenAI, поэтому им могут пользоваться ваши программы и агенты.',
+  },
+  zh: {
+    soon: '2026 年 12 月 23 日起开放',
+    foot: '服务位于 krimonai.ton，可通过 Telegram 或支持 .ton 网站的浏览器访问。请只在网站本身充值：如果有人在别处以我们的名义要求充值，那不是我们。',
+    liveH: '我们已上线',
+    liveLead: 'krimonai.ton 已于 2026 年 12 月 23 日开放。以下是查找和打开的方法。',
+    tgH: '手机：通过 Telegram',
+    tg1: '打开我们的英文频道，点击其中的 krimonai.ton 链接。或者把 krimonai.ton 发给自己再点开：网站会在 Telegram 内置浏览器中打开。',
+    tg2: '在 Android 上，如果点击没有反应，请先在 Telegram 设置中开启内置浏览器。',
+    tg3: '点击“连接”，接受规则，然后选择 TON 钱包：Telegram 钱包（Wallet）、Tonkeeper 或 MyTonWallet。',
+    tg4: '在钱包中确认，然后自行返回 Telegram。',
+    tg5: '首次打开时偶尔会出现白屏：关闭页面后重新打开即可。',
+    tg6: '在电脑版 Telegram 中，纯文字 krimonai.ton 不会变成链接。请给自己发送 tonsite://krimonai.ton 并点击它。',
+    pcH: '电脑',
+    pc1: '普通浏览器本身无法打开 .ton 网站。我们测试过 Brave 加 MyTonWallet 扩展，并开启其 TON 代理。',
+    pc2: '安装 MyTonWallet 扩展并开启其 TON 代理。',
+    pc3: '在地址栏输入 krimonai.ton。',
+    pc4: '连接：选择扩展，或用手机钱包扫描二维码并在手机上确认。',
+    apiH: '开发者：API',
+    api1: '兼容 OpenAI 的客户端均可使用。基础地址：',
+    api2: '在网站上创建密钥：个人资料 → API。',
+    tgBtn: 'Telegram 频道',
+    title: '只为回答付费，余额归您',
+    lead: 'krimonai.ton：AI 对话，以及为您的智能体准备的 API。用钱包登录，按次付费，没用完的钱可以取回。',
+    ask: '用一句话解释支付通道。',
+    answer: '您把钱存入自己的合约，每次请求从中付费。没用完的钱可随时取回。',
+    paid: '本次回答', left: '仍归您所有', example: '仅为示例，并非实际价格',
+    h1: '钱始终是您的',
+    p1: '资金存放在您自己的合约中，支持 GRAM 或 USDT。没用完的钱可随时取回；即使我们的服务器停止运行也可以，只是需要 24 小时。',
+    h2: '只需要钱包',
+    p2: '无需邮箱、银行卡或订阅。发送前可以看到大致费用，发送后会有收据。',
+    h3: '适合个人，也适合程序',
+    p3: '对话使用开放模型。同一余额也可通过 OpenAI 格式的 API 使用，供您自己的工具和智能体调用。',
+  },
+}
+const parts = [...document.querySelectorAll('[data-t]')]
+T.en = Object.fromEntries(parts.map((e) => [e.dataset.t, e.textContent]))
+const buttons = [...document.querySelectorAll('[data-lang]')]
+function show(lang) {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang
+  parts.forEach((e) => (e.textContent = T[lang][e.dataset.t]))
+  buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang))
+}
+buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.lang)))
+const wish = (location.hash.slice(1) || navigator.language || '').slice(0, 2)
+show(wish in T ? wish : 'en')
+document.querySelector('.langs').hidden = false
+</script>
+</body>
+</html>
