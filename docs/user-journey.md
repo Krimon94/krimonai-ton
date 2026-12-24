@@ -176,7 +176,7 @@ The normal **Return to wallet** needs our gateway (it signs the final voucher an
 - **Flow:** **Start the return** (one wallet confirmation, `RequestClose`, user pays gas) → the row shows "Withdrawing, ready in <time>" → after 24 h a working gateway sends `FinishClose` and the rest arrives; if it does not within 2 minutes, or is silent, the **Get my money** button (one more confirmation) → the row says what came back and links to the transaction. Two coins can be started, and fetched, with one confirmation. Top up is disabled meanwhile.
 - **Third step, USDT only** (S12c, S12d; labels and layout: **Proposal**): the USDT arrives at Get my money, but the channel keeps its GRAM reserve, about 0.05 GRAM, until `DestroyClosed`. Our gateway sends that as soon as it works again; otherwise the owner can, 24 h after Get my money: button **Take back the reserve**, one more confirmation, attach 0.02 GRAM. The reserve is shown as its own row, outside the balance, because it cannot pay for requests. A GRAM channel has no such step. A new USDT channel can be opened meanwhile: it has another address.
 - **If a payout bounced** the channel still owes money and `DestroyClosed` fails (118): the site then offers `RetryPayouts` first. Rare; no screen yet.
-- **Works without our server:** the site is static in TON Storage and reads balances straight from the contract.
+- **The money does not need our server:** the return by words works from the contract alone. The site itself is a static TON Site served by our server (checked 2026-12-23: the DNS record is an ADNL address, no storage bag yet); a mirror in TON Storage is planned, so that anyone can host a copy.
 - **Last resort without the site:** a short guide in the public repo on sending `RequestClose` / `FinishClose` to the contract directly.
 
 ### 4.1 Which channel pays (decided by Denis 2026-12-18)
@@ -196,13 +196,13 @@ Opened by tapping the domain or address.
 5. **Log out** (red) → section 8.
 6. Footer: **official** Telegram and GitHub icons (`assets/brand/`; GitHub after the repo opens) and the words **Terms & Privacy**, each a link (`krimonai.ton/terms`, `krimonai.ton/privacy`); no addresses written out (Denis).
 
-**Terms and Privacy** (Denis: they belong to krimonai.ton): static pages `krimonai.ton/terms` and `krimonai.ton/privacy` inside the same site bag in TON Storage. The whole site is static there already, so these pages never touch our server. No subdomains (Denis, 2026-12-18): paths only, `krimonai.ton/terms`, `krimonai.ton/privacy`. To check in the hosting spike: a static bag serves `terms/index.html` for `/terms`, but probably not arbitrary paths, so referral links may need `krimonai.ton/?r=<code>` instead of `krimonai.ton/<code>`.
+**Terms and Privacy** (Denis: they belong to krimonai.ton): static pages `krimonai.ton/terms` and `krimonai.ton/privacy` inside the same static site. The whole site is static already, so these pages never touch our server. No subdomains (Denis, 2026-12-18): paths only, `krimonai.ton/terms`, `krimonai.ton/privacy`. To check in the hosting spike: a static bag serves `terms/index.html` for `/terms`, but probably not arbitrary paths, so referral links may need `krimonai.ton/?r=<code>` instead of `krimonai.ton/<code>`.
 
 Left out for MVP: mf0's achievements, gallery, memory, analytics, news, import (decided: short menu).
 
 ## 6. Referrals (S7)
 
-- Link `krimonai.ton/?r=<code>`, copied and shared as `http://krimonai.ton/?r=<code>` so that it opens from anywhere. The code stays in the address until the person has logged in (2026-12-20: a static site in TON Storage may not answer for `/<code>`; the site understands both).
+- Link `krimonai.ton/?r=<code>`, copied and shared as `http://krimonai.ton/?r=<code>` so that it opens from anywhere. The code stays in the address until the person has logged in (2026-12-20: a static TON Site may not answer for `/<code>`; the site understands both).
 - **Share:** inside Telegram's browser one button **Share** opens Telegram's share sheet (`https://t.me/share/url?url=…&text=…`). Everywhere else one button **Copy** only (Denis).
 - How it works: "Invite people with your link. From every payment they make you get 2%, sent straight to your wallet by the contract, with the note 'Referral income from krimonai.ton'. Nothing to withdraw."
 - Our own share is not shown here (Denis); the Terms say in general words that prices include a service fee (it is visible on-chain anyway).

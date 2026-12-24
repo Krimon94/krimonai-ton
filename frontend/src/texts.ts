@@ -254,7 +254,7 @@ const en = {
 
   // referrals
   refInvite:
-    "AI chat with open models. You pay from your TON wallet, only for what you use.",
+    "AI chat and an API for your AI agents. You pay from your TON wallet, only for what you use. Whatever you have not spent you can always take back to your wallet.",
   refText:
     "Invite people with your link. From every AI request they make you get {0}, sent straight to your wallet by the contract. Nothing to withdraw.",
   invited: "Invited",
@@ -743,7 +743,7 @@ const ru: Texts = {
 
   // referrals
   refInvite:
-    "ИИ-чат с открытыми моделями. Оплата из кошелька TON, только за то, чем пользуетесь.",
+    "ИИ-чат и API для ваших ИИ-агентов. Оплата из кошелька TON, только за то, чем пользуетесь. Неизрасходованный остаток всегда можно вернуть на кошелёк.",
   refText:
     "Приглашайте людей по своей ссылке. С каждого их запроса к ИИ, вы получаете {0}, контракт сам отправляет их в ваш кошелёк. Выводить ничего не нужно.",
   invited: "Приглашено",
@@ -1204,7 +1204,7 @@ const zh: Texts = {
   revokeText: "使用此密钥的程序会立即停止工作。您的钱和其他密钥不受影响。",
 
   // referrals
-  refInvite: "使用开放模型的 AI 聊天。用 TON 钱包付款，用多少付多少。",
+  refInvite: "AI 聊天，并为你的 AI agent 提供 API。用 TON 钱包付款，用多少付多少。未花完的余额随时可以退回钱包。",
   refText:
     "用您的链接邀请他人。他们每次向 AI 发出请求，您都能获得 {0}，由合约直接发送到您的钱包，无需提现。",
   invited: "已邀请",

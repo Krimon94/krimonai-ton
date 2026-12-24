@@ -60,7 +60,7 @@ Different from the mockups, on purpose:
 - The choice of a wallet and "confirm in the wallet" (S1b, S1c) are TON Connect's own windows. They know Russian and English only.
 - No type filters in the model list: `/v1/models` has text models only and says nothing about who made a model or what it is good at.
 - Links lead to the contract in an explorer; only the exit page links to the transaction that paid.
-- The referral link is shown as `krimonai.ton/?r=<code>`, copied and shared with `http://` in front: a site in TON Storage may not answer for `/<code>`. The site understands both.
+- The referral link is shown as `krimonai.ton/?r=<code>`, copied and shared with `http://` in front: a static TON Site may not answer for `/<code>`. The site understands both.
 - The exit page reads the contract through the public TON Center, since our gateway may be down.
 
 The referral page has one button: Share in Telegram's own browser, Copy everywhere else (`inTelegram` in `format.ts`). Not tried in a real Telegram; on Android it rests on how Telegram's gateway names its host, and if that is wrong the button stays Copy.

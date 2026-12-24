@@ -16,7 +16,7 @@ Non-goals for v1: Telegram bot or Mini App (decided: no Stars), multiple upstrea
 
 ```mermaid
 flowchart LR
-  U[User: Telegram browser / TON wallet browser] -->|krimonai.ton| FE[Frontend<br/>TypeScript + React<br/>TON Storage bag]
+  U[User: Telegram browser / TON wallet browser] -->|krimonai.ton| FE[Frontend<br/>TypeScript + React<br/>TON Site, static]
   FE -->|TON Connect| W[User wallet]
   W -->|open / top up / close| CH[(PaymentChannel<br/>per user)]
   FE -->|HTTPS or ADNL<br/>chat + signed vouchers| GW[Gateway<br/>Rust, our server]
@@ -33,7 +33,7 @@ flowchart LR
 
 | Component | Where it runs | Language | Notes |
 |---|---|---|---|
-| Frontend | TON Storage bag, `krimonai.ton` | TypeScript + React (Vite, static build), see 9 | Static only (docs: TON Storage holds files, not code). TON Connect via the official JS SDK. |
+| Frontend | TON Site (ADNL, TON Proxy), `krimonai.ton` | TypeScript + React (Vite, static build), see 9 | Static files only; our server answers for the TON Site address (checked 2026-12-23: the DNS record is an ADNL site address, no storage bag is set). TON Connect via the official JS SDK. |
 | Gateway | Our server | Rust (axum, tokio, ton-rs) | Auth, API keys, pricing, vouchers, settlement, OpenAI-compatible API. |
 | Upstream adapter | Gateway module | Rust | Generic OpenAI-compatible client; base URL and key come from secrets, never from code (see 10). |
 | PaymentChannel | TON | Tolk | One per user per purpose (web, API). |
@@ -116,7 +116,7 @@ Some wallets use the service without our 12% fee: the owner's own wallets. They 
 
 ### 3.5 Referral links (decided 2026-12-16)
 
-**Format (changed 2026-12-20): `krimonai.ton/?r=<code>`,** because a static site in TON Storage may not answer for a path without a file. The site still understands the path form. Original decision: **a path, `krimonai.ton/<code>`.** Not a subdomain (`<code>.krimonai.ton`), because:
+**Format (changed 2026-12-20): `krimonai.ton/?r=<code>`,** because a static TON Site may not answer for a path without a file. The site still understands the path form. Original decision: **a path, `krimonai.ton/<code>`.** Not a subdomain (`<code>.krimonai.ton`), because:
 - a path is plain HTTP routing on our site: no on-chain records, no gas, works wherever `krimonai.ton` opens;
 - each subdomain in TON DNS is a `dns_next_resolver` delegation; a wildcard needs a custom resolver contract, and support for subdomain sites in Telegram's browser is undocumented (docs: TEP-81);
 - TON apps lowercase domain names, which breaks case-sensitive address characters.
@@ -277,8 +277,8 @@ Not in the MVP. 4.5 is made so that a passkey is one more `credentials` row, wit
 
 ## 6. Hosting and domains
 
-- `krimonai.ton`: TON DNS record pointing to the frontend bag (TON Storage). Opens in Telegram's built-in browser (docs: telegram.org blog, 2024-07-31) and TON wallet browsers.
-- Gateway server: VPS with a public IP for ADNL and HTTPS; also runs a TON Storage daemon that keeps our bag online.
+- `krimonai.ton`: TON DNS record `site` with the ADNL address of our TON reverse proxy (checked 2026-12-23; the domain is valid until 2027-12-23, renew it). Opens in Telegram's built-in browser (docs: telegram.org blog, 2024-07-31) and TON wallet browsers.
+- Gateway server: VPS with a public IP for ADNL and HTTPS; also runs a TON Storage daemon (no bag is published yet).
 - API domain: a normal domain for HTTPS (to choose).
 
 ## 7. Open questions
@@ -298,7 +298,7 @@ Not in the MVP. 4.5 is made so that a passkey is one more `credentials` row, wit
 
 ### 8.1 MVP: in (decided 2026-12-17)
 
-- `krimonai.ton` static site (TypeScript + React, Vite) in TON Storage; languages EN, RU, ZH. Screens and states: `docs/user-journey.md`.
+- `krimonai.ton` static TON Site (TypeScript + React, Vite); languages EN, RU, ZH. Screens and states: `docs/user-journey.md`.
 - Login with TON Connect (`ton_proof`); referral code and link shown after login.
 - PaymentChannel in GRAM and USDT: open, top up, cooperative close, unilateral close; limits 1–100 USD.
 - Chat with streaming answers on open models via the model source, plus what the model source offers: attach media (vision models), generate images/media, download results. Chats and generated media are kept encrypted with the account (4.5; replaces "never stored", decided 2026-12-19).
@@ -323,7 +323,7 @@ Not in the MVP. 4.5 is made so that a passkey is one more `credentials` row, wit
 | M2 | Testnet run: deploy, open, settle, close in both assets; measure gas; confirm the 1 USD minimum. |
 | M3 | Gateway (Rust, axum): `ton_proof` login, pricing, vouchers, the model source proxy with streaming, receipts, settlement job. |
 | M4 | Frontend: connect wallet, open channel, chat with media, receipts, top up, close; EN/RU/ZH. |
-| M5 | Hosting: VPS, `rldp-http-proxy`, TON Storage bag, `krimonai.ton` DNS record; private ops scripts. |
+| M5 | Hosting: VPS, TON reverse proxy, `krimonai.ton` DNS record; private ops scripts. |
 | M6 | API: keys, web2 domain, card; Dictator via Custom provider as first client. |
 | M7 | Mainnet beta, 100 USD cap; first users through Telegram. |
 | M8 | Audit, cap raised, public repo. |
