@@ -173,6 +173,30 @@ fn whole_answer() -> Value {
     })
 }
 
+#[test]
+fn a_level_the_model_does_not_take_is_refused_before_the_source() {
+    let mut list: Value = serde_json::from_str(include_str!("../models.example.json")).unwrap();
+    let at = list["models"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .position(|m| m["id"] == "kai-example")
+        .unwrap();
+    list["models"][at]["efforts"] = json!(["none", "high"]);
+    let models = Models::parse(&list.to_string()).unwrap();
+    let m = models.get("kai-example").unwrap();
+    let with = |level: Value| {
+        parse(
+            m,
+            json!({"model": "kai-example", "messages": [{"role": "user", "content": "Hi"}], "reasoning_effort": level}),
+        )
+    };
+    assert!(with(json!("high")).is_ok() && with(json!("none")).is_ok());
+    for level in [json!("low"), json!("banana"), json!(5)] {
+        assert!(matches!(with(level), Err(Fault::Request(_))));
+    }
+}
+
 #[tokio::test]
 async fn a_request_and_its_price() {
     let models = models();

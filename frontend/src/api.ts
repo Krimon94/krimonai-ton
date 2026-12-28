@@ -83,6 +83,8 @@ export interface Model {
   /** A picture model: the sizes it makes, such as `1536x1024`. */
   sizes?: string[];
   reasoning_effort: boolean;
+  /** The levels of thinking it takes, as the maker names them; none listed: any usual one. */
+  reasoning_efforts?: string[];
   /** The first task the model stands in, and its name in the page's language. */
   task?: string | null;
   title?: string | null;
@@ -167,6 +169,8 @@ export interface Ask {
   content?: string;
   /** For a picture: its size such as `1536x1024`. */
   size?: string;
+  /** How much a model that thinks may think. */
+  reasoning_effort?: string;
   /** The person agreed to pay from both channels. */
   both_channels?: boolean;
 }

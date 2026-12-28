@@ -225,6 +225,7 @@ fn describe(m: &Model, rates: &Rates) -> Value {
         },
         "kind": "text",
         "reasoning_effort": m.reasoning,
+        "reasoning_efforts": m.efforts,
         // What our API takes and gives, even if the model itself could do more.
         "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]},
     })

@@ -29,6 +29,9 @@ import {
   payWith,
   pictureSize,
   chooseSize,
+  chooseEffort,
+  effortOf,
+  levelsOf,
   ratio,
   retry,
   setDraft,
@@ -511,6 +514,45 @@ function useEstimate(
 
 /** Resolution (1K, 2K, 4K) and shape (1:1, 16:9) of the next picture: each its own button
  * with the choices of this model, and no button where there is nothing to choose. */
+/** How much a model that thinks may think; only where it has levels to choose from. */
+function EffortMenu({ model }: { model: Model }) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  useAway(open, () => setOpen(false));
+  useStore((s) => s.efforts);
+  const levels = levelsOf(model);
+  const now = effortOf(model);
+  if (!levels.length || !now) return null;
+  const name = (level: string) => t(("level_" + level) as Key);
+  return (
+    <span className="pickwrap">
+      <button
+        className="pill"
+        aria-expanded={open}
+        title={t("thinkingLevel")}
+        onClick={() => setOpen(!open)}
+      >
+        <span className="line">{name(now)}</span>
+        <Icon name="down" />
+      </button>
+      {open && (
+        <div className="menu up" role="menu">
+          {levels.map((level) => (
+            <button
+              key={level}
+              role="menuitemradio"
+              aria-checked={level === now}
+              onClick={() => (chooseEffort(model.id, level), setOpen(false))}
+            >
+              {name(level)}
+            </button>
+          ))}
+        </div>
+      )}
+    </span>
+  );
+}
+
 function PictureMenus({ model }: { model: Model }) {
   const t = useT();
   const [open, setOpen] = useState<"resolution" | "shape" | null>(null);
@@ -686,6 +728,7 @@ function Write({ chatKey: key }: { chatKey: string }) {
             <Icon name="down" />
           </button>
           {pictures && model && <PictureMenus model={model} />}
+          {!pictures && model && <EffortMenu model={model} />}
           <span className="grow" />
           {live ? (
             // A picture cannot be stopped at the source: no Stop that would not stop the charge.

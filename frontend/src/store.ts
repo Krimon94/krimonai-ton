@@ -144,6 +144,8 @@ export interface State {
   recent: string[];
   /** The size of the next picture, such as `1024x1024`. */
   size: string;
+  /** How much each model thinks, by model id; kept on this device. */
+  efforts: Record<string, string>;
 }
 
 /** Private windows may refuse storage: then settings last until the page closes. */
@@ -205,6 +207,7 @@ export const nobody = () => ({
   chosen: {},
   recent: [],
   size: memory.get("size") ?? "1024x1024",
+  efforts: readEfforts(),
   sheet: null,
   note: null,
 });
@@ -259,6 +262,15 @@ const tab = {
     }
   },
 };
+
+function readEfforts(): Record<string, string> {
+  try {
+    const kept = JSON.parse(memory.get("efforts") ?? "{}");
+    return kept && typeof kept === "object" && !Array.isArray(kept) ? kept : {};
+  } catch {
+    return {};
+  }
+}
 
 const first = readPage(location.hash);
 

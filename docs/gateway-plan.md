@@ -226,7 +226,8 @@ Tested against a made-up model source on localhost: parallel requests, broken an
 **DECIDED (Denis, 2026-12-20):**
 - **Who leaves pays** for the prompt and for what the model wrote until then, also before the first word: we are billed too, and otherwise anybody could drain us for free. If the source or we fail before the first word, it is free as before. Terms changed.
 - **A chat too long for the model** is refused in plain words (new chat or another model). Nothing is dropped silently.
-- **Little thinking by default** on the site (`reasoning_effort: low`); the API passes on what the program says.
+- **Little thinking by default** on the site (`reasoning_effort: low`, or the lowest level above `none` when the model has no `low`); the API passes on what the program says.
+- **Levels of thinking (2026-12-28).** A reasoning model in `models.json` may list `efforts`, the levels it took when tried on the live API (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`). `GET /v1/models` shows them as `reasoning_efforts`. A level outside the list is refused with a plain `invalid_request` before the source is asked; without a list, any usual level passes. The site shows a menu next to the model when there are at least two levels, and keeps the choice per model on the device.
 - **A short note about krimonai.ton** goes to the model with every message on the site, never through the API. Text: `NOTE` in `chat.rs`, about 150 tokens, paid by the person.
 
 **Choices (Claude):**

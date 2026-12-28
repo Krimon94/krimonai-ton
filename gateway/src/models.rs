@@ -17,6 +17,8 @@ use serde::{Deserialize, Deserializer, de::Error as _};
 /// Licences that let us resell access to a model.
 /// A model under any other licence does not load. GLM-5.3 and Kimi-K3 were read 2026-12-20:
 /// their terms for sellers of model access leave out relaying to models hosted by others.
+/// The names of `reasoning_effort` levels, as the models' makers write them.
+const EFFORTS: [&str; 7] = ["none", "minimal", "low", "medium", "high", "xhigh", "max"];
 const OPEN_LICENCES: [&str; 5] = ["Apache-2.0", "GLM-5.3", "Kimi-K3", "Llama", "MIT"];
 /// One million tokens cost at most 1000 USD, and a context has at most 100 million
 /// tokens. Both only catch typing errors and keep the arithmetic far from overflow.
@@ -76,6 +78,10 @@ pub struct Model {
     /// Takes `reasoning_effort`.
     #[serde(default)]
     pub reasoning: bool,
+    /// The levels of `reasoning_effort` this model takes, tried on the live API (2026-12-28).
+    /// Empty on a reasoning model: any value is passed on, `low` is the default on the site.
+    #[serde(default)]
+    pub efforts: Vec<String>,
     /// The model's card in plain words: what for, strong side, what to know.
     #[serde(default)]
     pub description: Option<Words>,
@@ -264,6 +270,12 @@ impl Model {
             Err("an id is kai- and then a-z, 0-9, - or .")
         } else if self.name.trim().is_empty() || self.source_id.trim().is_empty() {
             Err("name and source_id must not be empty")
+        } else if !self.efforts.is_empty()
+            && (!self.reasoning || !self.efforts.iter().all(|e| EFFORTS.contains(&e.as_str())))
+        {
+            Err(
+                "efforts: only a reasoning model has them, from none, minimal, low, medium, high, xhigh, max",
+            )
         } else if self.kind == Kind::Image {
             self.picture()
         } else if !self.images.is_empty() {
@@ -302,6 +314,28 @@ impl Model {
             words.check()
         } else {
             Ok(())
+        }
+    }
+
+    /// Whether the model takes this level (a reasoning model without a list takes any).
+    pub fn takes_effort(&self, effort: &str) -> bool {
+        if self.efforts.is_empty() {
+            EFFORTS.contains(&effort)
+        } else {
+            self.efforts.iter().any(|e| e == effort)
+        }
+    }
+
+    /// Little thinking by default (Denis, 2026-12-20): `low`, else the lowest level above `none`.
+    pub fn default_effort(&self) -> &str {
+        if self.takes_effort("low") {
+            "low"
+        } else {
+            self.efforts
+                .iter()
+                .map(String::as_str)
+                .find(|e| *e != "none")
+                .unwrap_or("low")
         }
     }
 
@@ -544,6 +578,35 @@ mod tests {
         assert_eq!(m.picture_price(PICTURE_SIZE), Some(10_000_000_000));
         assert_eq!(m.picture_price("512x512"), None);
         assert_eq!(models.get("kai-example").unwrap().kind, Kind::Text);
+    }
+
+    #[test]
+    fn effort_levels_are_checked_and_the_default_is_little_thinking() {
+        let with = |reasoning: bool, efforts: Value| {
+            let mut list = example();
+            list["models"][0]["reasoning"] = json!(reasoning);
+            list["models"][0]["efforts"] = efforts;
+            Models::parse(&list.to_string())
+        };
+        // Levels belong to a reasoning model and come from the known names.
+        assert!(with(false, json!(["low"])).is_err());
+        assert!(with(true, json!(["loud"])).is_err());
+        let models = with(true, json!(["none", "high"])).expect("a list of levels");
+        let m = models
+            .get(&example()["models"][0]["id"].as_str().unwrap().to_string())
+            .unwrap();
+        assert!(m.takes_effort("high") && m.takes_effort("none"));
+        assert!(!m.takes_effort("low") && !m.takes_effort("max"));
+        // `low` is the default when it is taken, else the lowest above `none`.
+        assert_eq!(m.default_effort(), "high");
+        let models = with(true, json!(["none", "low", "high"])).unwrap();
+        let id = example()["models"][0]["id"].as_str().unwrap().to_string();
+        assert_eq!(models.get(&id).unwrap().default_effort(), "low");
+        // Without a list: any known level, `low` by default.
+        let models = with(true, json!([])).unwrap();
+        let m = models.get(&id).unwrap();
+        assert!(m.takes_effort("medium") && !m.takes_effort("banana"));
+        assert_eq!(m.default_effort(), "low");
     }
 
     #[test]

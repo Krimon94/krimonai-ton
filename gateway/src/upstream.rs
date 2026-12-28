@@ -152,6 +152,14 @@ impl Request {
             return Err(Fault::Request("Only tools of type function are supported."));
         }
 
+        if m.reasoning
+            && given("reasoning_effort")
+                .is_some_and(|e| !e.as_str().is_some_and(|e| m.takes_effort(e)))
+        {
+            return Err(Fault::Request(
+                "reasoning_effort is not one of the levels of this model: see reasoning_efforts in GET /v1/models.",
+            ));
+        }
         let mut out: Map<String, Value> = PARAMETERS
             .iter()
             .filter(|p| m.reasoning || **p != "reasoning_effort")

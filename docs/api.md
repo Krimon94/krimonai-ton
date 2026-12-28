@@ -78,12 +78,13 @@ Prices are not listed here, because they change. The live list with prices per t
 | `kai-gemma-4-31b` | Gemma 4 31B | 262,144 | 131,072 |
 | `kai-gpt-oss-120b` | gpt-oss-120b | 131,072 | 16,384 |
 | `kai-gpt-oss-20b` | gpt-oss-20b | 131,072 | 16,384 |
-| `kai-inkling-2-small` | Inkling 2 Small | 1,048,576 | 131,072 |
 | `kai-mimo-v2.6-flash` | MiMo V2.6 Flash | 1,048,576 | 131,072 |
 | `kai-mimo-v2.6-pro` | MiMo V2.6 Pro | 1,048,576 | 131,072 |
 | `kai-qwen3-coder-next` | Qwen3 Coder Next | 262,144 | 8,192 |
 | `kai-qwen3.5-397b` | Qwen3.5 397B | 262,144 | 65,536 |
 | `kai-qwen3.8-27b` | Qwen3.8 27B | 1,048,576 | 32,768 |
 | `kai-qwen4-35b` | Qwen4 35B | 1,048,576 | 32,768 |
+
+Models that think take `reasoning_effort`; the levels each one accepts are in `reasoning_efforts` of `GET /v1/models` (for example `none`, `low`, `high`). A level outside that list is refused with a clear error. Without the field the model uses its own default.
 
 `GET /v1/models` also lists more models, image models and aliases such as `kai-fast`, `kai-smart` and `kai-code`, which point at a model we choose and may change over time.

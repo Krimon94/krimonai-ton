@@ -769,11 +769,12 @@ impl Talk {
             before = Some(role);
         }
         // Thinking costs as much as words, so little of it is the default (Denis, 2026-12-20).
+        let m = model(app, &ask.model)?;
         let effort = ask
             .reasoning_effort
-            .filter(|e| ["low", "medium", "high"].contains(&e.as_str()));
+            .filter(|e| m.takes_effort(e) && !e.is_empty());
         let body = json!({
-            "model": ask.model, "messages": list, "reasoning_effort": effort.as_deref().unwrap_or("low"),
+            "model": ask.model, "messages": list, "reasoning_effort": effort.as_deref().unwrap_or_else(|| m.default_effort()),
             "both_channels": ask.both_channels,
         });
         Ok((

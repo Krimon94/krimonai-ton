@@ -14,6 +14,7 @@ import {
   type Message,
   type Model,
 } from "./api.ts";
+import { effort, levels } from "./efforts.ts";
 import { flow } from "./flow.ts";
 import { offered, visible } from "./gptclaude.ts";
 import { follow } from "./money.ts";
@@ -185,6 +186,19 @@ export function ratio(size: string): string {
   const d = (a: number, b: number): number => (b ? d(b, a % b) : a);
   const g = d(w, h) || 1;
   return `${w / g}:${h / g}`;
+}
+
+export const levelsOf = levels;
+
+/** The level of thinking for this model on this device. */
+export function effortOf(m: Model | undefined): string | undefined {
+  return effort(m, get().efforts);
+}
+
+export function chooseEffort(id: string, level: string) {
+  const efforts = { ...get().efforts, [id]: level };
+  memory.set("efforts", JSON.stringify(efforts));
+  set({ efforts });
 }
 
 export function chooseSize(size: string) {
@@ -378,6 +392,8 @@ export async function ask(key: string, question: string | null, both = false) {
 
   try {
     const body: Ask = { chat: live.chat, model: model.id };
+    const effort = effortOf(model);
+    if (effort) body.reasoning_effort = effort;
     if (question !== null) body.content = question;
     if (both) body.both_channels = true;
     for await (const e of await stream("/api/chat", body, abort.signal)) {
