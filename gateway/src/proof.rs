@@ -61,6 +61,8 @@ pub enum Checked {
 #[derive(Debug)]
 pub struct Unsigned {
     address: Address,
+    /// The key in the StateInit: valid only while the account does not exist yet.
+    anchor: [u8; 32],
     digest: [u8; 32],
     signature: Signature,
 }
@@ -68,6 +70,13 @@ pub struct Unsigned {
 impl Unsigned {
     pub fn address(&self) -> &Address {
         &self.address
+    }
+
+    /// For an account that has never existed (or was deleted), nobody can have rotated
+    /// the key, so the one in the StateInit is the one it has.
+    pub fn finish_new(self) -> Result<Address, ProofError> {
+        let key = self.anchor;
+        self.finish(&key)
     }
 
     /// `key` is the one the wallet has now.
@@ -123,13 +132,17 @@ pub fn verify(
         .ok()
         .and_then(|s| Signature::from_slice(&s).ok())
         .ok_or(ProofError::Invalid)?;
+    let anchor = match &key {
+        WalletKey::Live(k) | WalletKey::Fixed(k) => *k,
+    };
     let proof = Unsigned {
         address,
+        anchor,
         digest: digest(&address, &p.domain.value, p.timestamp, &p.payload),
         signature,
     };
     match key {
         WalletKey::Fixed(key) => proof.finish(&key).map(Checked::Done),
-        WalletKey::Live => Ok(Checked::NeedsLiveKey(proof)),
+        WalletKey::Live(_) => Ok(Checked::NeedsLiveKey(proof)),
     }
 }

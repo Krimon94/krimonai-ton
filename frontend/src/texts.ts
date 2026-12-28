@@ -192,7 +192,10 @@ const en = {
   drawing: "Making the picture…",
   download: "Download",
   copyAnswer: "Copy answer",
-  saveByPress: "Press and hold the picture, then choose Save image.",
+  saveByPress:
+    "Press and hold the picture (on a computer: right-click), then choose Save image. If there is no such option, copy the picture and paste it into a folder, a chat or an image editor.",
+  copyPicture: "Copy picture",
+  pictureCopied: "Picture copied",
   pictureAlt: "Picture: {0}",
   pictureElsewhere:
     "The picture can be downloaded on the device where it was made. We do not keep pictures and videos on our server, so that it does not fill up. The company that makes them may keep them under its own rules.",
@@ -221,6 +224,16 @@ const en = {
   referrals: "Referral programme",
   referralsSub: "Earn 2% from friends’ payments",
   apiSub: "For Dictator and other agents",
+  // before a wallet is connected (Denis, 2026-12-25)
+  connectWallet: "Connect wallet",
+  guestProfile:
+    "Look around without a wallet. Connect it to top up, invite friends and make API keys.",
+  guestBalance:
+    "Your balance lives in your own payment contract on TON, not with us. Connect a wallet to see it, top it up in USDT or GRAM (1 to 100 USD) and take back whatever you have not spent.",
+  guestRef:
+    "Connect a wallet to get your personal link, see who joined and what you earned.",
+  guestKeys:
+    "Connect a wallet to create API keys and to see the ones you already have.",
 
   // API
   apiText:
@@ -458,7 +471,7 @@ const en = {
     "The wallet is on another TON network. Switch it and connect again.",
   e_wallet_not_supported: "This wallet version is not supported yet.",
   e_wallet_not_active:
-    "This wallet has not been used yet. Send any transaction from it once, then connect again.",
+    "This wallet is frozen in the TON network. Unfreeze it with any transaction, then connect again.",
   e_wallet_check_unavailable:
     "We could not check the wallet right now. Try again in a minute.",
   e_no_proof:
@@ -681,7 +694,9 @@ const ru: Texts = {
   download: "Скачать",
   copyAnswer: "Копировать ответ",
   saveByPress:
-    "Нажмите на картинку и удерживайте, затем выберите «Сохранить изображение».",
+    "Нажмите на картинку и удерживайте (на компьютере: правой кнопкой), затем выберите «Сохранить изображение». Если такого пункта нет, скопируйте картинку и вставьте её в папку, чат или графический редактор.",
+  copyPicture: "Копировать картинку",
+  pictureCopied: "Картинка скопирована",
   pictureAlt: "Картинка: {0}",
   pictureElsewhere:
     "Скачать картинку можно на том устройстве, где её сделали. Картинки и видео мы у себя не храним, чтобы не заполнять память сервера. Компания, которая их делает, может хранить их по своим правилам.",
@@ -709,6 +724,16 @@ const ru: Texts = {
   referrals: "Реферальная программа",
   referralsSub: "2% с платежей друзей",
   apiSub: "Для Dictator и других агентов",
+  // before a wallet is connected (Denis, 2026-12-25)
+  connectWallet: "Подключить кошелёк",
+  guestProfile:
+    "Осмотритесь без кошелька. Подключите его, чтобы пополнить баланс, приглашать друзей и создавать ключи API.",
+  guestBalance:
+    "Ваш баланс лежит в вашем собственном платёжном контракте в TON, а не у нас. Подключите кошелёк, чтобы увидеть его, пополнить в USDT или GRAM (от 1 до 100 $) и забрать то, что не потратили.",
+  guestRef:
+    "Подключите кошелёк, чтобы получить личную ссылку, увидеть, кто пришёл и сколько вы заработали.",
+  guestKeys:
+    "Подключите кошелёк, чтобы создавать ключи API и видеть уже созданные.",
 
   // API
   apiText:
@@ -943,7 +968,7 @@ const ru: Texts = {
     "Кошелёк в другой сети TON. Переключите его и подключите снова.",
   e_wallet_not_supported: "Эта версия кошелька пока не поддерживается.",
   e_wallet_not_active:
-    "Этим кошельком ещё не пользовались. Сделайте с него любую транзакцию и подключите снова.",
+    "Этот кошелёк заморожен в сети TON. Разморозьте его любой транзакцией и подключите снова.",
   e_wallet_check_unavailable:
     "Сейчас не удалось проверить кошелёк. Попробуйте через минуту.",
   e_no_proof: "Кошелёк не подписал вход. Попробуйте снова или выберите другой.",
@@ -1148,7 +1173,10 @@ const zh: Texts = {
   drawing: "正在生成图片…",
   download: "下载",
   copyAnswer: "复制回答",
-  saveByPress: "长按图片，然后选择“保存图片”。",
+  saveByPress:
+    "长按图片（电脑上：右键单击），然后选择“保存图片”。如果没有此选项，请复制图片，再粘贴到文件夹、聊天或图片编辑器中。",
+  copyPicture: "复制图片",
+  pictureCopied: "图片已复制",
   pictureAlt: "图片：{0}",
   pictureElsewhere:
     "图片只能在生成它的设备上下载。我们不在服务器上保存图片和视频，以免占满服务器空间。",
@@ -1176,6 +1204,13 @@ const zh: Texts = {
   referrals: "推荐计划",
   referralsSub: "获得好友付款的 2%",
   apiSub: "用于 Dictator 和其他智能体",
+  // before a wallet is connected (Denis, 2026-12-25)
+  connectWallet: "连接钱包",
+  guestProfile: "无需钱包即可先看看。连接钱包后可以充值、邀请朋友并创建 API 密钥。",
+  guestBalance:
+    "您的余额存放在 TON 上您自己的支付合约中，而不在我们这里。连接钱包即可查看余额，用 USDT 或 GRAM 充值（1 到 100 美元），并取回没花完的部分。",
+  guestRef: "连接钱包即可获得您的专属链接，查看谁加入了以及您赚了多少。",
+  guestKeys: "连接钱包后即可创建 API 密钥，并查看已有的密钥。",
 
   // API
   apiText: "程序与本网站使用同一个 USDT 和 GRAM 余额，规则相同。没有其他限制。",
@@ -1382,7 +1417,7 @@ const zh: Texts = {
   e_invalid_proof: "钱包签名不匹配，请重新连接。",
   e_wrong_network: "钱包处于另一个 TON 网络。请切换后重新连接。",
   e_wallet_not_supported: "暂不支持此钱包版本。",
-  e_wallet_not_active: "此钱包尚未使用过。请先从中发起一笔交易，然后重新连接。",
+  e_wallet_not_active: "此钱包在 TON 网络中已被冻结。请先用任意交易将其解冻，然后重新连接。",
   e_wallet_check_unavailable: "暂时无法检查钱包，请一分钟后重试。",
   e_no_proof: "钱包未签署登录请求。请重试或选择其他钱包。",
   e_amount_out_of_range: "金额必须在 $1 到 $100 之间。",

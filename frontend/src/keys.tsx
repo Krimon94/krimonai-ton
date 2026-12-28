@@ -3,7 +3,7 @@ import { API_URL, call, codeOf, type ApiKey } from "./api.ts";
 import { NameSheet, Sure, useWork } from "./chats.tsx";
 import { cut } from "./format.ts";
 import { CopyButton } from "./models.tsx";
-import { problem } from "./session.ts";
+import { problem, wantLogin } from "./session.ts";
 import { get, say, set, useStore, useT } from "./store.ts";
 import { Icon, Panel, Sheet, Spinner, useAway } from "./ui.tsx";
 
@@ -18,6 +18,8 @@ const change = (f: (keys: ApiKey[]) => ApiKey[]) =>
 export function Api() {
   const t = useT();
   const keys = useStore((s) => s.keys);
+  // Without a wallet the page shows what the API is; keys come after the login.
+  const guest = useStore((s) => !s.token);
   const [failed, setFailed] = useState(false);
   const [name, setName] = useState("");
   const [busy, work] = useWork();
@@ -32,7 +34,9 @@ export function Api() {
       },
     );
   };
-  useEffect(load, []);
+  useEffect(() => {
+    if (!guest) load();
+  }, [guest]);
   const clean = name.trim().replace(/\s+/g, " ");
   const card: [string, string][] = [
     [t("baseUrl"), API_URL],
@@ -42,49 +46,63 @@ export function Api() {
     <Panel title="API" back="profile">
       <p className="sub">{t("apiText")}</p>
       <h3 className="sec">{t("keys")}</h3>
-      <form
-        className="newkey"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!clean || busy) return;
-          work(async () => {
-            const { key, ...made } = await call<ApiKey & { key: string }>(
-              "POST",
-              "/api/keys",
-              { name: clean },
-            );
-            change((keys) => [made, ...keys]);
-            set({ sheet: { name: "newKey", title: made.name, secret: key } });
-            setName("");
-          }, true);
-        }}
-      >
-        <label className="field">
-          <input
-            value={name}
-            onChange={(e) => setName(cut(e.target.value, LONGEST))}
-            placeholder={t("keyName")}
-            aria-label={t("keyName")}
-            autoComplete="off"
-          />
-        </label>
-        <button className="btn" disabled={!clean || busy}>
-          {t("create")}
-        </button>
-      </form>
-      {!keys && !failed && <Spinner />}
-      {!keys && failed && (
-        <button className="btn gray" onClick={load}>
-          {t("retry")}
-        </button>
-      )}
-      {keys && !keys.length && <p className="sub">{t("noKeys")}</p>}
-      {!!keys?.length && (
-        <div className="list">
-          {keys.map((k) => (
-            <Row key={k.id} k={k} />
-          ))}
-        </div>
+      {guest ? (
+        <>
+          <p className="sub">{t("guestKeys")}</p>
+          <button
+            className="btn"
+            onClick={() => wantLogin({ name: "api" })}
+          >
+            {t("connectWallet")}
+          </button>
+        </>
+      ) : (
+        <>
+          <form
+            className="newkey"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!clean || busy) return;
+              work(async () => {
+                const { key, ...made } = await call<ApiKey & { key: string }>(
+                  "POST",
+                  "/api/keys",
+                  { name: clean },
+                );
+                change((keys) => [made, ...keys]);
+                set({ sheet: { name: "newKey", title: made.name, secret: key } });
+                setName("");
+              }, true);
+            }}
+          >
+            <label className="field">
+              <input
+                value={name}
+                onChange={(e) => setName(cut(e.target.value, LONGEST))}
+                placeholder={t("keyName")}
+                aria-label={t("keyName")}
+                autoComplete="off"
+              />
+            </label>
+            <button className="btn" disabled={!clean || busy}>
+              {t("create")}
+            </button>
+          </form>
+          {!keys && !failed && <Spinner />}
+          {!keys && failed && (
+            <button className="btn gray" onClick={load}>
+              {t("retry")}
+            </button>
+          )}
+          {keys && !keys.length && <p className="sub">{t("noKeys")}</p>}
+          {!!keys?.length && (
+            <div className="list">
+              {keys.map((k) => (
+                <Row key={k.id} k={k} />
+              ))}
+            </div>
+          )}
+        </>
       )}
       <h3 className="sec">{t("connection")}</h3>
       <div className="list">
@@ -98,7 +116,7 @@ export function Api() {
           </div>
         ))}
       </div>
-      <p className="sub">{t("keyOnce")}</p>
+      {!guest && <p className="sub">{t("keyOnce")}</p>}
       <p className="sub payg">
         <b>krimonai.ton × Dictator × Telegram.</b> {t("dictator")}
       </p>

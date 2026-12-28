@@ -450,14 +450,46 @@ async fn telegram_wallet_without_a_sure_key_does_not_log_in() {
         let answer = try_login(&router, &wallet, &wallet.key).await;
         assert_eq!(answer, (status, code.to_string()), "{what}");
     };
-    refused(None, 400, "wallet_not_active", "no such account").await;
-    for status in ["uninit", "nonexist", "frozen"] {
-        let p = Person {
-            status,
-            ..good.clone()
+    // A frozen account had a contract and a key we cannot read: nobody logs in.
+    let frozen = Person {
+        status: "frozen",
+        ..good.clone()
+    };
+    refused(Some(frozen), 400, "wallet_not_active", "frozen").await;
+    // No contract yet (never sent anything): nobody can have rotated the key, so the
+    // wallet logs in with the key of its StateInit, and with no other.
+    let stranger = SigningKey::from_bytes(&random());
+    for (what, person) in [
+        ("no such account", None),
+        (
+            "uninit",
+            Some(Person {
+                status: "uninit",
+                ..good.clone()
+            }),
+        ),
+        (
+            "nonexist",
+            Some(Person {
+                status: "nonexist",
+                ..good.clone()
+            }),
+        ),
+    ] {
+        match person {
+            Some(p) => lock(&net).people.insert(address, p),
+            None => lock(&net).people.remove(&address),
         };
-        refused(Some(p), 400, "wallet_not_active", status).await;
+        let own = try_login(&router, &wallet, &wallet.key).await;
+        assert_eq!(own, (200, String::new()), "{what}: its own key");
+        let other = try_login(&router, &wallet, &stranger).await;
+        assert_eq!(
+            other,
+            (401, "invalid_proof".to_string()),
+            "{what}: another key"
+        );
     }
+    lock(&net).people.insert(address, good.clone());
     let other = Person {
         code: channel::CODE_HASH.into(),
         ..good.clone()

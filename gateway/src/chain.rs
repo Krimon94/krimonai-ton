@@ -72,8 +72,11 @@ struct Account {
 /// Why a wallet's present key is not known.
 #[derive(Debug, PartialEq)]
 pub enum NoKey {
-    /// The account does not exist yet or is frozen: there is no contract to ask.
+    /// The account does not exist (or is only `uninit`): there is no contract to ask, and no
+    /// one can have changed the key it will have.
     NotActive,
+    /// The account is frozen: it had a contract and a key of its own, which we cannot read.
+    Frozen,
     /// The account's code is not the one its key is asked for.
     OtherCode,
     /// TON Center or the getter failed. A few words for the log.
@@ -322,8 +325,10 @@ impl Lookup {
             .iter()
             .find(|a| a["address"].as_str().and_then(Address::parse).as_ref() == Some(owner))
             .ok_or(NoKey::NotActive)?;
-        if account["status"] != "active" {
-            return Err(NoKey::NotActive);
+        match account["status"].as_str() {
+            Some("active") => {}
+            Some("uninit" | "nonexist") => return Err(NoKey::NotActive),
+            _ => return Err(NoKey::Frozen),
         }
         if account["code_hash"].as_str() != Some(&base64_of(WALLET_TG)) {
             return Err(NoKey::OtherCode);

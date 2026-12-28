@@ -39,7 +39,7 @@ import {
 import { mend, pieces } from "./flow.ts";
 import { paid, usd } from "./format.ts";
 import { CopyButton } from "./models.tsx";
-import { fileName, find, safeSrc, save } from "./pictures.ts";
+import { copy, fileName, find, safeSrc, save } from "./pictures.ts";
 import { explorer } from "./money.ts";
 import { problem } from "./session.ts";
 import {
@@ -848,6 +848,7 @@ export function Both({
 /** A picture to save by a long press, where the browser has no download of its own. */
 export function PictureSheet({ src, file }: { src: string; file: string }) {
   const t = useT();
+  const [copied, setCopied] = useState(false);
   return (
     <Sheet title={t("download")}>
       <p className="sub">{t("saveByPress")}</p>
@@ -855,6 +856,12 @@ export function PictureSheet({ src, file }: { src: string; file: string }) {
       <a className="btn" href={src} download={file}>
         {t("download")}
       </a>
+      <button
+        className="btn gray"
+        onClick={async () => setCopied(await copy(src))}
+      >
+        {copied ? t("pictureCopied") : t("copyPicture")}
+      </button>
     </Sheet>
   );
 }

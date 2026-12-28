@@ -189,6 +189,8 @@ The normal **Return to wallet** needs our gateway (it signs the final voucher an
 
 Opened by tapping the domain or address.
 
+**Guest profile (Denis, 2026-12-25).** Before a wallet is connected the top button says "Profile" (not "Connect") and opens a short profile: Balance, Referral programme, API, language, models, the GitHub and Telegram icons, Terms and Privacy. Nothing asks the gateway for anything personal. Balance shows only what it is and a "Connect wallet" button where the top-up would be; Referrals shows the description and the three steps; API shows the description, base URL and type, and "Connect wallet" instead of the keys. After the login the person lands on the same page with everything it has (`guest.tsx`, `wantLogin(page)`). History, Logins and Admin stay behind the login.
+
 1. **Balance** — one row with the total; opens Balance (no separate Top up / Withdraw row).
 2. **Referral programme** → S7.
 3. **API** → S8.

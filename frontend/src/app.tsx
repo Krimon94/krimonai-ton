@@ -4,6 +4,7 @@ import { BalancePanel, History, Ways, Withdraw } from "./balance.tsx";
 import { loadBalance, loadModels, refresh } from "./chat.ts";
 import { Chats, Delete, DeleteAll, Rename, Sure } from "./chats.tsx";
 import { Exit } from "./exit.tsx";
+import { GuestPanel, guestPanel } from "./guest.tsx";
 import { tail } from "./format.ts";
 import { Api, NewKey, RenameKey, Revoke } from "./keys.tsx";
 import { Checking, Ended, LogOut, Other, Rules, home } from "./login.tsx";
@@ -110,9 +111,19 @@ function Top() {
           {dns ?? tail(account.address)}
         </button>
       ) : (
+        // A guest sees the profile pages too; the wallet is asked for on them (Denis, 2026-12-25).
         !token && (
-          <button className="pill accent" onClick={() => wantLogin()}>
-            {t("connect")}
+          <button
+            className="pill accent"
+            aria-label={t("profile")}
+            aria-expanded={inProfile}
+            onClick={() =>
+              inProfile
+                ? go({ name: "chat", id: get().chat })
+                : go({ name: "profile" })
+            }
+          >
+            {t("profile")}
           </button>
         )
       )}
@@ -225,7 +236,19 @@ function Content() {
   if (page.name === "exit") return <Exit />;
   if (page.name === "terms" || page.name === "privacy")
     return <Document name={page.name} />;
-  if (!token) return ended ? <Ended address={ended} /> : <Guest />;
+  if (!token) {
+    if (ended) return <Ended address={ended} />;
+    if (guestPanel(page))
+      return (
+        <div className="body">
+          <div className="talk">
+            <Guest />
+          </div>
+          <GuestPanel />
+        </div>
+      );
+    return <Guest />;
+  }
   if (page.name === "chats") return <Chats />;
   return (
     <div className="body">
@@ -304,6 +327,7 @@ export function App() {
   const page = useStore((s) => s.page);
   const chat = useStore((s) => s.chat);
   const covered = useStore((s) => !!s.sheet);
+  const ended = useStore((s) => s.ended);
   const down = useStore((s) => s.down);
   useEffect(() => void start(), []);
   // A chat was opened, or the service came back: load what is missing.
@@ -316,7 +340,14 @@ export function App() {
     return () => clearInterval(timer);
   }, [coming, down]);
   return (
-    <div className={"app" + (isPanel(page) && token ? " with-panel" : "")}>
+    <div
+      className={
+        "app" +
+        (isPanel(page) && (token || (!ended && guestPanel(page)))
+          ? " with-panel"
+          : "")
+      }
+    >
       <aside className="side">
         <button className="home" onClick={home} aria-label="krimonai.ton">
           <Logo />

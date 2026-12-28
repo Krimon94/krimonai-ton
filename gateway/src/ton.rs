@@ -230,13 +230,19 @@ pub enum WalletKey {
     /// In the StateInit: this wallet can never change its key.
     Fixed([u8; 32]),
     /// Only in the contract as it is now: the owner may have changed the key, and the one
-    /// in the StateInit may be the old one. `chain::Lookup::live_key` asks for it.
-    Live,
+    /// in the StateInit may be the old one. `chain::Lookup::live_key` asks for it. The
+    /// StateInit's own key (the anchor) is kept for an account that does not exist yet: it
+    /// has never been rotated, so the anchor is the key it will have.
+    Live([u8; 32]),
 }
 
 /// Telegram's built-in wallet, WalletTg: the hash of the small fixed code that every such
 /// account has. The code it jumps to is in the network's configuration, not in the account.
 pub const WALLET_TG: &str = "9149ae51c1e4689710cebf7830297b16acfbadb363a920a537893e7ffeeca768";
+
+/// Where WalletTg keeps its public key in the first data: 8 bits of revision, 32 of seqno,
+/// 32 of subwallet id, then the key (docs.ton.org, contracts/standard/wallets/telegram).
+const WALLET_TG_KEY_AT: usize = 72;
 
 /// Code hash and place of the public key in the wallet's first data. `None`: the key can
 /// change, so the contract is asked. Only code we have read may be here: any other
@@ -286,7 +292,10 @@ pub fn wallet_key(state_init: &str, address: &Address) -> Result<WalletKey, Wall
             .bytes32(*offset)
             .map(WalletKey::Fixed)
             .ok_or(WalletError::Invalid),
-        None => Ok(WalletKey::Live),
+        None => cells[init.refs[1]]
+            .bytes32(WALLET_TG_KEY_AT)
+            .map(WalletKey::Live)
+            .ok_or(WalletError::Invalid),
     }
 }
 

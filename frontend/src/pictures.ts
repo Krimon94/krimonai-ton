@@ -50,9 +50,60 @@ export async function save(src: string, name: string): Promise<boolean> {
   } catch (e) {
     if (e instanceof DOMException && e.name === "AbortError") return true; // closed by the person
   }
+  // Windows (Telegram Desktop, other Chromium windows): the "save as" dialog of the browser.
+  try {
+    const pick = (
+      window as unknown as {
+        showSaveFilePicker?: (o: unknown) => Promise<{
+          createWritable: () => Promise<{
+            write: (b: Blob) => Promise<void>;
+            close: () => Promise<void>;
+          }>;
+        }>;
+      }
+    ).showSaveFilePicker;
+    if (pick) {
+      const blob = await (await fetch(src)).blob();
+      const ext = "." + (name.split(".").pop() || "png");
+      const handle = await pick.call(window, {
+        suggestedName: name,
+        types: [{ description: "Picture", accept: { [blob.type]: [ext] } }],
+      });
+      const out = await handle.createWritable();
+      await out.write(blob);
+      await out.close();
+      return true;
+    }
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "AbortError") return true; // closed by the person
+  }
   // In-app browsers (Telegram) drop a download link silently: say so, and show the picture
   // for a long press, which every browser can save.
   return false;
+}
+
+/** Puts the picture on the clipboard, for a browser that saves nothing: paste it into a folder,
+ * a chat or an image editor. The clipboard takes PNG, so other types are redrawn as one. */
+export async function copy(src: string): Promise<boolean> {
+  try {
+    let blob = await (await fetch(src)).blob();
+    if (blob.type !== "image/png") {
+      const bitmap = await createImageBitmap(blob);
+      const canvas = document.createElement("canvas");
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      canvas.getContext("2d")?.drawImage(bitmap, 0, 0);
+      const png = await new Promise<Blob | null>((done) =>
+        canvas.toBlob(done, "image/png"),
+      );
+      if (!png) return false;
+      blob = png;
+    }
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // ---- on this device

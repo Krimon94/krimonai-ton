@@ -32,6 +32,47 @@ function telegramLink() {
     : "https://t.me/krimonai";
 }
 
+/** GitHub and Telegram: shown to everybody, also before a wallet is connected. */
+export function Social() {
+  return (
+    <div className="social">
+      <a
+        href={GITHUB}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+        title="GitHub"
+      >
+        <span className="github" aria-hidden="true" />
+      </a>
+      <a
+        href={telegramLink()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Telegram: @krimonai"
+        title="@krimonai"
+      >
+        <img src={telegram} alt="" width="28" height="28" />
+      </a>
+    </div>
+  );
+}
+
+export function Legal() {
+  const t = useT();
+  return (
+    <p className="sub center docs">
+      <a className="link" href="#/terms">
+        {t("terms")}
+      </a>{" "}
+      ·{" "}
+      <a className="link" href="#/privacy">
+        {t("privacy")}
+      </a>
+    </p>
+  );
+}
+
 export function Profile() {
   const t = useT();
   const account = useStore((s) => s.account);
@@ -161,35 +202,8 @@ export function Profile() {
       >
         {t("logOut")}
       </button>
-      <div className="social">
-        <a
-          href={GITHUB}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          title="GitHub"
-        >
-          <span className="github" aria-hidden="true" />
-        </a>
-        <a
-          href={telegramLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Telegram: @krimonai"
-          title="@krimonai"
-        >
-          <img src={telegram} alt="" width="28" height="28" />
-        </a>
-      </div>
-      <p className="sub center docs">
-        <a className="link" href="#/terms">
-          {t("terms")}
-        </a>{" "}
-        ·{" "}
-        <a className="link" href="#/privacy">
-          {t("privacy")}
-        </a>
-      </p>
+      <Social />
+      <Legal />
     </Panel>
   );
 }

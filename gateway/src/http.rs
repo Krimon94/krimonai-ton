@@ -728,26 +728,34 @@ fn refused(e: ProofError) -> Error {
     }
 }
 
+/// Why a Telegram wallet's present key is not known.
+enum Live {
+    /// No contract yet (or deleted): nobody can have rotated the key, the StateInit's is it.
+    Missing,
+    Refused(Error),
+}
+
 /// The key that Telegram's wallet has now. Without a sure answer nobody logs in.
-async fn live_key(app: &App, owner: &crate::ton::Address) -> Result<[u8; 32], Error> {
+async fn live_key(app: &App, owner: &crate::ton::Address) -> Result<[u8; 32], Live> {
     let found = match app.money.as_ref().and_then(|m| m.lookup.as_ref()) {
         Some(lookup) => lookup.live_key(owner).await,
         None => Err(NoKey::Failed("the gateway does not read the chain".into())),
     };
     found.map_err(|e| match e {
-        NoKey::NotActive => error(
+        NoKey::NotActive => Live::Missing,
+        NoKey::Frozen => Live::Refused(error(
             StatusCode::BAD_REQUEST,
             "wallet_not_active",
-            "This wallet is not active in the TON network yet. Send any transaction from it, then connect it again.",
-        ),
-        NoKey::OtherCode => refused(ProofError::Invalid),
+            "This wallet is frozen in the TON network. Unfreeze it with any transaction, then connect it again.",
+        )),
+        NoKey::OtherCode => Live::Refused(refused(ProofError::Invalid)),
         NoKey::Failed(why) => {
             eprintln!("login: the wallet's key: {why}");
-            error(
+            Live::Refused(error(
                 StatusCode::SERVICE_UNAVAILABLE,
                 "wallet_check_unavailable",
                 "The TON network does not answer, so your wallet cannot be checked. Try again in a minute.",
-            )
+            ))
         }
     })
 }
@@ -775,10 +783,12 @@ async fn login(
         .ok_or_else(login_expired)?;
     let address = match proof::verify(&login, &app.domains, app.network, now).map_err(refused)? {
         Checked::Done(address) => address,
-        Checked::NeedsLiveKey(proof) => {
-            let key = live_key(&app, proof.address()).await?;
-            proof.finish(&key).map_err(refused)?
-        }
+        Checked::NeedsLiveKey(proof) => match live_key(&app, proof.address()).await {
+            Ok(key) => proof.finish(&key).map_err(refused)?,
+            // No contract yet: the key in the StateInit is the wallet's own.
+            Err(Live::Missing) => proof.finish_new().map_err(refused)?,
+            Err(Live::Refused(e)) => return Err(e),
+        },
     };
     let (current, address, terms) = (bearer(&headers), address.to_string(), app.terms.clone());
     let listed = app.listed.contains(&address);
